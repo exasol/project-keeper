@@ -424,7 +424,7 @@
 [62]: https://github.com/vdurmont/semver4j
 [63]: https://codeberg.org/snakeyaml/snakeyaml
 [64]: https://codeberg.org/snakeyaml/snakeyaml-engine
-[65]: https://maven.apache.org/ref/3.10.0/maven-model/
+[65]: https://maven.apache.org/ref/3.10.2/maven-model/
 [66]: https://github.com/exasol/maven-project-version-getter/
 [67]: https://github.com/exasol/maven-project-version-getter/blob/main/LICENSE
 [68]: https://github.com/exasol/maven-plugin-integration-testing/
@@ -437,7 +437,7 @@
 [75]: https://github.com/exasol/artifact-reference-checker-maven-plugin/
 [76]: https://github.com/exasol/artifact-reference-checker-maven-plugin/blob/main/LICENSE
 [77]: https://maven.apache.org/plugin-tools/maven-plugin-annotations
-[78]: https://maven.apache.org/ref/3.10.0/maven-plugin-api/
-[79]: https://maven.apache.org/ref/3.10.0/maven-core/
+[78]: https://maven.apache.org/ref/3.10.2/maven-plugin-api/
+[79]: https://maven.apache.org/ref/3.10.2/maven-core/
 [80]: https://www.eclemma.org/jacoco/index.html
 [81]: https://maven.apache.org/plugin-tools/maven-plugin-plugin

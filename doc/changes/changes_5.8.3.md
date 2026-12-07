@@ -1,0 +1,135 @@
+# Project Keeper 5.8.3, released 2026-??-??
+
+Code name:
+
+## Summary
+
+## Features
+
+* ISSUE_NUMBER: description
+
+## Dependency Updates
+
+### Project Keeper Shared Model Classes
+
+#### Compile Dependency Updates
+
+* Updated `org.eclipse.jgit:org.eclipse.jgit:7.8.0.202609011348-r` to `7.8.1.202611041320-r`
+* Updated `org.eclipse.yasson:yasson:3.0.5` to `3.0.7`
+
+#### Test Dependency Updates
+
+* Updated `org.mockito:mockito-core:5.24.0` to `5.25.0`
+
+#### Plugin Dependency Updates
+
+* Updated `io.github.git-commit-id:git-commit-id-maven-plugin:10.0.1` to `10.0.2`
+* Updated `org.apache.maven.plugins:maven-enforcer-plugin:3.6.3` to `3.7.0`
+* Updated `org.codehaus.mojo:build-helper-maven-plugin:3.6.2` to `3.9.0`
+* Updated `org.codehaus.mojo:flatten-maven-plugin:1.8.0` to `1.10.1`
+* Updated `org.codehaus.mojo:versions-maven-plugin:2.23.0` to `2.26.0`
+* Updated `org.sonarsource.scanner.maven:sonar-maven-plugin:5.8.0.7211` to `5.9.0.7382`
+
+### Project Keeper Core
+
+#### Compile Dependency Updates
+
+* Updated `com.exasol:project-keeper-shared-model-classes:5.8.2` to `5.8.3`
+
+#### Runtime Dependency Updates
+
+* Updated `com.exasol:project-keeper-java-project-crawler:5.8.2` to `5.8.3`
+
+#### Test Dependency Updates
+
+* Updated `com.exasol:maven-plugin-integration-testing:1.1.5` to `2.0.0`
+* Updated `com.exasol:project-keeper-shared-test-setup:5.8.2` to `5.8.3`
+* Updated `org.mockito:mockito-junit-jupiter:5.24.0` to `5.25.0`
+
+#### Plugin Dependency Updates
+
+* Updated `io.github.git-commit-id:git-commit-id-maven-plugin:10.0.1` to `10.0.2`
+* Updated `org.apache.maven.plugins:maven-enforcer-plugin:3.6.3` to `3.7.0`
+* Updated `org.codehaus.mojo:build-helper-maven-plugin:3.6.2` to `3.9.0`
+* Updated `org.codehaus.mojo:exec-maven-plugin:3.6.4` to `3.8.0`
+* Updated `org.codehaus.mojo:flatten-maven-plugin:1.8.0` to `1.10.1`
+* Updated `org.codehaus.mojo:versions-maven-plugin:2.23.0` to `2.26.0`
+* Updated `org.sonarsource.scanner.maven:sonar-maven-plugin:5.8.0.7211` to `5.9.0.7382`
+
+### Project Keeper Command Line Interface
+
+#### Compile Dependency Updates
+
+* Updated `com.exasol:project-keeper-core:5.8.2` to `5.8.3`
+* Updated `org.apache.maven:maven-model:3.10.0` to `3.10.2`
+
+#### Test Dependency Updates
+
+* Updated `com.exasol:project-keeper-shared-test-setup:5.8.2` to `5.8.3`
+
+#### Plugin Dependency Updates
+
+* Updated `io.github.git-commit-id:git-commit-id-maven-plugin:10.0.1` to `10.0.2`
+* Updated `org.apache.maven.plugins:maven-enforcer-plugin:3.6.3` to `3.7.0`
+* Updated `org.codehaus.mojo:build-helper-maven-plugin:3.6.2` to `3.9.0`
+* Updated `org.codehaus.mojo:flatten-maven-plugin:1.8.0` to `1.10.1`
+* Updated `org.codehaus.mojo:versions-maven-plugin:2.23.0` to `2.26.0`
+* Updated `org.sonarsource.scanner.maven:sonar-maven-plugin:5.8.0.7211` to `5.9.0.7382`
+
+### Project Keeper Maven Plugin
+
+#### Compile Dependency Updates
+
+* Updated `com.exasol:project-keeper-core:5.8.2` to `5.8.3`
+
+#### Test Dependency Updates
+
+* Updated `com.exasol:maven-plugin-integration-testing:1.1.5` to `2.0.0`
+* Updated `com.exasol:project-keeper-shared-test-setup:5.8.2` to `5.8.3`
+* Updated `org.mockito:mockito-core:5.24.0` to `5.25.0`
+
+#### Plugin Dependency Updates
+
+* Updated `io.github.git-commit-id:git-commit-id-maven-plugin:10.0.1` to `10.0.2`
+* Updated `org.apache.maven.plugins:maven-enforcer-plugin:3.6.3` to `3.7.0`
+* Updated `org.codehaus.mojo:build-helper-maven-plugin:3.6.2` to `3.9.0`
+* Updated `org.codehaus.mojo:flatten-maven-plugin:1.8.0` to `1.10.1`
+* Updated `org.codehaus.mojo:versions-maven-plugin:2.23.0` to `2.26.0`
+* Updated `org.sonarsource.scanner.maven:sonar-maven-plugin:5.8.0.7211` to `5.9.0.7382`
+
+### Project Keeper Java Project Crawler
+
+#### Compile Dependency Updates
+
+* Updated `com.exasol:project-keeper-shared-model-classes:5.8.2` to `5.8.3`
+* Updated `org.eclipse.jgit:org.eclipse.jgit:7.8.0.202609011348-r` to `7.8.1.202611041320-r`
+
+#### Test Dependency Updates
+
+* Updated `com.exasol:maven-plugin-integration-testing:1.1.5` to `2.0.0`
+* Updated `com.exasol:project-keeper-shared-test-setup:5.8.2` to `5.8.3`
+* Updated `org.mockito:mockito-core:5.24.0` to `5.25.0`
+* Updated `org.mockito:mockito-junit-jupiter:5.24.0` to `5.25.0`
+
+#### Plugin Dependency Updates
+
+* Updated `io.github.git-commit-id:git-commit-id-maven-plugin:10.0.1` to `10.0.2`
+* Updated `org.apache.maven.plugins:maven-enforcer-plugin:3.6.3` to `3.7.0`
+* Updated `org.codehaus.mojo:build-helper-maven-plugin:3.6.2` to `3.9.0`
+* Updated `org.codehaus.mojo:flatten-maven-plugin:1.8.0` to `1.10.1`
+* Updated `org.codehaus.mojo:versions-maven-plugin:2.23.0` to `2.26.0`
+* Updated `org.sonarsource.scanner.maven:sonar-maven-plugin:5.8.0.7211` to `5.9.0.7382`
+
+### Project Keeper Shared Test Setup
+
+#### Compile Dependency Updates
+
+* Updated `com.exasol:project-keeper-shared-model-classes:5.8.2` to `5.8.3`
+
+#### Plugin Dependency Updates
+
+* Updated `io.github.git-commit-id:git-commit-id-maven-plugin:10.0.1` to `10.0.2`
+* Updated `org.apache.maven.plugins:maven-enforcer-plugin:3.6.3` to `3.7.0`
+* Updated `org.codehaus.mojo:flatten-maven-plugin:1.8.0` to `1.10.1`
+* Updated `org.codehaus.mojo:versions-maven-plugin:2.23.0` to `2.26.0`
+* Updated `org.sonarsource.scanner.maven:sonar-maven-plugin:5.8.0.7211` to `5.9.0.7382`

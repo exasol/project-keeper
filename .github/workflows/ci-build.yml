@@ -157,7 +157,7 @@ jobs:
                '{"pattern": "^https?://(www.)?eclipse.org"}' \
                '{"pattern": "^https?://projects.eclipse.org"}' \
                ']}' > ./target/broken_links_checker.json
-      - uses: tcort/github-action-markdown-link-check@e7c7a18363c842693fadde5d41a3bd3573a7a225 # Latest main, no release yet
+      - uses: tcort/github-action-markdown-link-check@4e4c260e171095fad9a1c53696167469187b72ce # Latest main, no release yet
         id: run-link-check
         with:
           use-quiet-mode: "yes"

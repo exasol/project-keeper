@@ -41,7 +41,7 @@ public class TestEnvBuilder {
     }
 
     private static MavenIntegrationTestEnvironment createTestEnv() {
-        final MavenIntegrationTestEnvironment testEnv = new MavenIntegrationTestEnvironment();
+        final MavenIntegrationTestEnvironment testEnv = MavenIntegrationTestEnvironment.builder().build();
         testEnv.installWithoutJar(PARENT_POM);
         testEnv.installPlugin(SHARED_MODEL, SHARED_MODEL_POM, "project-keeper-shared-model-classes", "com.exasol",
                 CURRENT_VERSION);

@@ -28,7 +28,7 @@ import com.exasol.projectkeeper.test.TestMavenModel;
 
 @Tag("integration")
 class MavenProjectCrawlerMojoIT {
-    private static final MavenIntegrationTestEnvironment TEST_ENV = new MavenIntegrationTestEnvironment();
+    private static final MavenIntegrationTestEnvironment TEST_ENV = MavenIntegrationTestEnvironment.builder().build();
     private static final String CURRENT_VERSION = MavenProjectVersionGetter
             .getProjectRevision(Path.of("../parent-pom/pom.xml"));
 
