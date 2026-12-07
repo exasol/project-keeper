@@ -271,14 +271,12 @@ jobs:
           errors: true
           payload: |
             {
-              "attachments": [{
-                "text": ${{ toJSON(format(':x: *{0}* {1} in <{2}/{3}|{3}>', github.workflow, job.status == 'failure' && 'failed' || 'cancelled', github.server_url, github.repository)) }},
-                "fallback": ${{ toJSON(format('Release build in {0} has {1}', github.repository, job.status == 'failure' && 'failed' || 'cancelled')) }},
-                "pretext": ${{ toJSON(format('Release build in {0} has {1}', github.repository, job.status == 'failure' && 'failed' || 'cancelled')) }},
-                "color": "danger",
-                "mrkdwn_in": ["text"],
-                "footer": ${{ toJSON(format('<{0}/{1}/actions/runs/{2}|View Run>', github.server_url, github.repository, github.run_id)) }}
-              }]
+              "text": ${{ toJSON(format('Release build in {0} has {1}', github.repository, job.status == 'failure' && 'failed' || 'cancelled')) }},
+              "blocks": [
+                {"type": "section", "text": {"type": "plain_text", "text": ${{ toJSON(format('Release build in {0} has {1}', github.repository, job.status == 'failure' && 'failed' || 'cancelled')) }}}},
+                {"type": "section", "text": {"type": "mrkdwn", "text": ${{ toJSON(format(':x: *{0}* {1} in <{2}/{3}|{3}>', github.workflow, job.status == 'failure' && 'failed' || 'cancelled', github.server_url, github.repository)) }}}},
+                {"type": "context", "elements": [{"type": "mrkdwn", "text": ${{ toJSON(format('<{0}/{1}/actions/runs/{2}|View Run>', github.server_url, github.repository, github.run_id)) }}}]}
+              ]
             }
 
       - name: Report new release to Slack channel
@@ -291,12 +289,10 @@ jobs:
           errors: true
           payload: |
             {
-              "attachments": [{
-                "text": ${{ toJSON(format('{0} created release {1}', github.workflow, steps.create-github-release.outputs.release-url)) }},
-                "fallback": ${{ toJSON(format('Release build for {0} created a new release', github.repository)) }},
-                "pretext": ${{ toJSON(format('Release build for {0} created a new release', github.repository)) }},
-                "color": "good",
-                "mrkdwn_in": ["text"],
-                "footer": ${{ toJSON(format('<{0}/{1}/actions/runs/{2}|View Run>', github.server_url, github.repository, github.run_id)) }}
-              }]
+              "text": ${{ toJSON(format('Release build for {0} created a new release: {1}', github.repository, steps.create-github-release.outputs.release-url)) }},
+              "blocks": [
+                {"type": "section", "text": {"type": "plain_text", "text": ${{ toJSON(format('Release build for {0} created a new release', github.repository)) }}}},
+                {"type": "section", "text": {"type": "mrkdwn", "text": ${{ toJSON(format('{0} created release {1}', github.workflow, steps.create-github-release.outputs.release-url)) }}}},
+                {"type": "context", "elements": [{"type": "mrkdwn", "text": ${{ toJSON(format('<{0}/{1}/actions/runs/{2}|View Run>', github.server_url, github.repository, github.run_id)) }}}]}
+              ]
             }
