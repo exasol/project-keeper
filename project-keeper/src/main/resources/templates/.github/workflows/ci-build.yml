@@ -231,7 +231,9 @@ jobs:
         with:
           advanced-security: false
 
+  # [impl->dsn~ci-build-dependency-gate~1]
   build:
+    if: ${{ always() }}
     needs:
       - build-and-test
       - next-java-compatibility
@@ -247,6 +249,11 @@ jobs:
     outputs:
       release-required: ${{ steps.check-release.outputs.release-required }}
     steps:
+      - name: Check dependency results
+        id: check-dependency-results
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: jq -e 'all(.[]; .result == "success")' <<< "$NEEDS"
       - name: Checkout the repository
         id: checkout
         uses: actions/checkout@v7
