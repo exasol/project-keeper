@@ -18,10 +18,10 @@ public class TestEnvBuilder {
             .of(PROJECT_ROOT_OFFSET,
                     "maven-project-crawler/target/project-keeper-java-project-crawler-" + CURRENT_VERSION + ".jar")
             .toFile();
-    private static final File SHARED_MODEL_POM = Path.of(PROJECT_ROOT_OFFSET, "shared-model-classes/.flattened-pom.xml")
+    private static final File SHARED_MODEL_POM = Path.of(PROJECT_ROOT_OFFSET, "shared-model-classes/target/.flattened-pom.xml")
             .toFile();
     private static final File JAVA_CRAWLER_POM = Path
-            .of(PROJECT_ROOT_OFFSET, "maven-project-crawler/.flattened-pom.xml").toFile();
+            .of(PROJECT_ROOT_OFFSET, "maven-project-crawler/target/.flattened-pom.xml").toFile();
     private static MavenIntegrationTestEnvironment mavenIntegrationTestEnvironment;
 
     public static MavenIntegrationTestEnvironment getTestEnv() {
@@ -32,7 +32,7 @@ public class TestEnvBuilder {
     }
 
     private static MavenIntegrationTestEnvironment createTestEnv() {
-        final MavenIntegrationTestEnvironment testEnv = new MavenIntegrationTestEnvironment();
+        final MavenIntegrationTestEnvironment testEnv = MavenIntegrationTestEnvironment.builder().build();
         testEnv.installWithoutJar(PARENT_POM);
         testEnv.installPlugin(SHARED_MODEL, SHARED_MODEL_POM, "project-keeper-shared-model-classes", "com.exasol",
                 CURRENT_VERSION);

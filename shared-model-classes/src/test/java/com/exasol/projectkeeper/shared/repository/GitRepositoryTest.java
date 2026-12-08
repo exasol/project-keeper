@@ -13,7 +13,7 @@ import java.util.List;
 import java.util.Optional;
 
 import org.eclipse.jgit.api.Git;
-import org.eclipse.jgit.api.errors.*;
+import org.eclipse.jgit.api.errors.GitAPIException;
 import org.eclipse.jgit.revwalk.RevCommit;
 import org.eclipse.jgit.transport.URIish;
 import org.junit.jupiter.api.AfterEach;
@@ -98,12 +98,12 @@ class GitRepositoryTest {
             throws IOException, GitAPIException {
         Files.writeString(this.tempDir.resolve("myFile.txt"), counter + "");
         git.add().addFilepattern("myFile.txt").call();
-        return git.commit().setMessage(counter + ". commit").call();
+        return git.commit().setSign(false).setMessage(counter + ". commit").call();
     }
 
     private void makeTag(final Git git, final String tagName, final boolean lightweight)
             throws GitAPIException {
-        git.tag().setName(tagName).setAnnotated(!lightweight).call();
+        git.tag().setSigned(false).setName(tagName).setAnnotated(!lightweight).call();
     }
 
     @Test
@@ -115,10 +115,10 @@ class GitRepositoryTest {
             final String fileContent = "some string";
             Files.writeString(testFile, fileContent);
             git.add().addFilepattern("myFile.txt").call();
-            final RevCommit initialCommit = git.commit().setMessage("initial commit").call();
+            final RevCommit initialCommit = git.commit().setSign(false).setMessage("initial commit").call();
             Files.delete(testFile);
             git.add().addFilepattern("myFile.txt").call();
-            git.commit().setMessage("removed file").call();
+            git.commit().setSign(false).setMessage("removed file").call();
             this.repository = openRepo(gitDir);
             final Path destinationFile = this.tempDir.resolve("result");
             this.repository.extractFileFromCommit(Path.of("myFile.txt"), new GitCommit(initialCommit), destinationFile);
@@ -138,10 +138,10 @@ class GitRepositoryTest {
             final String fileContent = "some string";
             Files.writeString(testFile, fileContent);
             git.add().addFilepattern("subdir/myFile.txt").call();
-            final RevCommit initialCommit = git.commit().setMessage("initial commit").call();
+            final RevCommit initialCommit = git.commit().setSign(false).setMessage("initial commit").call();
             Files.delete(testFile);
             git.add().addFilepattern("subdir/myFile.txt").call();
-            git.commit().setMessage("removed file").call();
+            git.commit().setSign(false).setMessage("removed file").call();
             this.repository = openRepo(gitRepo);
             final Path destinationFile = this.tempDir.resolve("result");
             this.repository.extractFileFromCommit(Path.of("subdir/myFile.txt"), new GitCommit(initialCommit),
