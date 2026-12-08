@@ -293,14 +293,16 @@ class CiBuildWorkflowGeneratorTest {
     }
 
     // [utest->dsn~ci-build-dependency-gate~1]
-    @ParameterizedTest
-    @ValueSource(booleans = { true, false })
-    void buildChecksDirectDependencies(final boolean matrix) {
-        final Builder options = BuildOptions.builder();
-        if (matrix) {
-            options.exasolDbVersions(List.of("v1", "v2"));
-        }
-        assertDependencyGate(ciBuildContent(options).getJob("build"), matrix ? "matrix-build" : "build-and-test");
+    @Test
+    void buildChecksDirectDependencies() {
+        assertDependencyGate(ciBuildContent(BuildOptions.builder()).getJob("build"), "build-and-test");
+    }
+
+    // [utest->dsn~ci-build-dependency-gate~1]
+    @Test
+    void matrixBuildChecksDirectDependencies() {
+        final Builder options = BuildOptions.builder().exasolDbVersions(List.of("v1", "v2"));
+        assertDependencyGate(ciBuildContent(options).getJob("build"), "matrix-build");
     }
 
     private void assertDependencyGate(final Job build, final String buildJob) {
@@ -309,8 +311,7 @@ class CiBuildWorkflowGeneratorTest {
                 () -> assertThat(build.getNeeds(), hasItem(buildJob)),
                 () -> assertThat(guard.getId(), equalTo("check-dependency-results")),
                 () -> assertThat(guard.getEnv(), equalTo(Map.of("NEEDS", "${{ toJSON(needs) }}"))),
-                () -> assertThat(guard.getRunCommand(),
-                        equalTo("jq -e 'all(.[]; .result == \"success\")' <<< \"$NEEDS\"")),
+                () -> assertThat(guard.getRunCommand(), equalTo("jq -e 'all(.[]; .result == \"success\")' <<< \"$NEEDS\"")),
                 () -> assertThat(build.getSteps().stream().map(Step::getId).toList(),
                         contains("check-dependency-results", "checkout", "setup-java", "check-release")));
     }
