@@ -105,6 +105,10 @@ class GitHubWorkflow {
             return rawJob.stringList("needs");
         }
 
+        String getIfCondition() {
+            return rawJob.optionalString("if").orElse(null);
+        }
+
         void removeNeed(final String jobName) {
             rawJob.removeFromSequence("needs", jobName);
         }
@@ -200,6 +204,10 @@ class GitHubWorkflow {
 
         String getIfCondition() {
             return getString("if");
+        }
+
+        Map<String, Object> getEnv() {
+            return rawStep.objectMap("env");
         }
 
         String getUsesAction() {

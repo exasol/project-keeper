@@ -181,6 +181,19 @@ Covers:
 * `req~disable-telemetry~1`
 Needs: impl, utest
 
+### CI Build Dependency Gate
+`dsn~ci-build-dependency-gate~1`
+
+Both Maven CI workflow templates run the `build` job with `always()` after its dependencies finish. Its first step checks the results in `toJSON(needs)` with `jq` and fails unless every result is `success`, before release checks can run.
+
+Rationale:
+
+An explicit failure gives the required merge check a reliable failure result instead of GitHub's default skipped result. The `needs` context contains the direct dependencies, so removing a job through `removeJobs` also removes it from the gate without maintaining a separate job list.
+
+Covers:
+* `req~ci-build-dependency-gate~1`
+Needs: impl, utest
+
 ### Ossindex
 `dsn~dependency-vulnerabilities~2`
 

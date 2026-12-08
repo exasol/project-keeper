@@ -17,6 +17,10 @@ This release also upgrades Maven Wrapper from `3.10.0` to `3.10.2`.
 
 * #762: Verify and fix Java formatting with Spotless.
 
+## Bug Fixes
+
+* #818: Make the required CI build check fail if a dependency fails, is skipped, or is cancelled.
+
 ## Security
 
 * #819: Replace unsupported GitHub action for sending Slack messages with the official one.

@@ -38,6 +38,22 @@ PK can check if the repository structure is up to date.
 
 Needs: req
 
+#### Require Successful CI Dependencies
+
+`req~ci-build-dependency-gate~1`
+
+The generated Maven CI workflow's `build` job must run after its direct dependencies finish and succeed only if every job in `build.needs` succeeds. A failed, skipped, or cancelled dependency must cause `build` to fail.
+
+Rationale:
+
+GitHub normally skips a dependent job when a dependency fails or is skipped. Since `build` is used as a required merge check, it must report a failure rather than a skipped result when a dependency does not succeed.
+
+Covers:
+
+* `feat~verify-repo-setup~1`
+
+Needs: dsn
+
 #### Verify POM File
 
 `req~verify-pom-file~1`
