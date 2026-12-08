@@ -10,11 +10,15 @@ import org.junit.jupiter.api.Test;
 import com.jparams.verifier.tostring.ToStringVerifier;
 
 import nl.jqno.equalsverifier.EqualsVerifier;
+import nl.jqno.equalsverifier.Warning;
 
 class WorkflowStepTest {
     @Test
     void testEqualsContract() {
-        EqualsVerifier.forClass(WorkflowStep.class).verify();
+        EqualsVerifier.forClass(WorkflowStep.class)
+                // Field commentSource can't be made final
+                .suppress(Warning.NONFINAL_FIELDS)
+                .verify();
     }
 
     @Test

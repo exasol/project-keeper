@@ -16,7 +16,7 @@ public final class WorkflowStep {
 
     /**
      * Create a list of workflow steps from a list of raw steps parsed from a YAML file.
-     * 
+     *
      * @param setupSteps list of raw steps
      * @return list of workflow steps
      */
@@ -26,7 +26,7 @@ public final class WorkflowStep {
 
     /**
      * Create a workflow step from a raw step parsed from a YAML file.
-     * 
+     *
      * @param buildStep raw step
      * @return workflow step
      */
@@ -34,7 +34,9 @@ public final class WorkflowStep {
         return new WorkflowStep(buildStep);
     }
 
-    /** Attach a parser-specific comment source without changing the step values.
+    /**
+     * Attach a parser-specific comment source without changing the step values.
+     *
      * @param source comment source
      * @return this step
      */
@@ -50,7 +52,7 @@ public final class WorkflowStep {
 
     /**
      * Get the ID of the step or {@code null} if no ID is set.
-     * 
+     *
      * @return step ID
      */
     public String getId() {
@@ -59,7 +61,7 @@ public final class WorkflowStep {
 
     /**
      * Get the original raw content of the step.
-     * 
+     *
      * @return original raw content
      */
     public Map<String, Object> getRawStep() {
@@ -68,12 +70,12 @@ public final class WorkflowStep {
 
     @Override
     public String toString() {
-        return "WorkflowStep [rawStep=" + rawStep + "]";
+        return "WorkflowStep [rawStep=" + rawStep + ", commentSource=" + commentSource + "]";
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(rawStep);
+        return Objects.hash(rawStep, commentSource);
     }
 
     @Override
@@ -88,6 +90,6 @@ public final class WorkflowStep {
             return false;
         }
         final WorkflowStep other = (WorkflowStep) obj;
-        return Objects.equals(rawStep, other.rawStep);
+        return Objects.equals(rawStep, other.rawStep) && Objects.equals(commentSource, other.commentSource);
     }
 }
