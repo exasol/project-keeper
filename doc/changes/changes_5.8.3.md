@@ -8,6 +8,8 @@ The upgraded `flatten-maven-plugin` now writes the flattened POM to `<module>/ta
 
 Release notifications now use the official Slack GitHub Action and Slack message blocks. The notification text and run link remain, but the colored attachment border is no longer displayed. Slack delivery errors now fail the notification step.
 
+This release also upgrades Maven Wrapper from `3.10.0` to `3.10.2`.
+
 ## Security
 
 * #819: Replace unsupported GitHub action for sending Slack messages with the official one.
