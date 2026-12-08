@@ -51,7 +51,9 @@ public class ProjectKeeperConfigReader {
         validateConfigFileExists(configFile);
         try (final FileReader fileReader = new FileReader(configFile.toFile())) {
             final ProjectKeeperRawConfig rawConfig = readRawConfig(fileReader, configFile);
-            return parseRawConfig(rawConfig, projectDirectory);
+            final ProjectKeeperConfig config = parseRawConfig(rawConfig, projectDirectory);
+            WorkflowConfigComments.attach(config, Files.readString(configFile));
+            return config;
         } catch (final IOException exception) {
             throw new IllegalStateException(ExaError.messageBuilder("E-PK-CORE-82")
                     .message("Failed to read file {{config file}}.", CONFIG_FILE_NAME).toString(), exception);

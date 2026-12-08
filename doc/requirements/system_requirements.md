@@ -492,6 +492,18 @@ Covers:
 
 Needs: dsn
 
+#### Preserve Customization Comments
+`req~preserve-customization-comments~1`
+
+PK preserves comments associated with workflow customization content when generating workflows, including comments on inserted or replacement steps. Comments on configuration-only fields are not transferred.
+
+Rationale: Projects need to document workflow customizations and suppress accepted zizmor findings at the affected workflow nodes.
+
+Covers:
+* [`feat~customize-workflows~1`](#customizable-workflows)
+
+Needs: dsn
+
 #### Customize Release Artifacts
 `req~customize-release-artifacts~0`
 

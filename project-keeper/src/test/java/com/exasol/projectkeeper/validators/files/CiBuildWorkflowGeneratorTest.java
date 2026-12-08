@@ -6,14 +6,18 @@ import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.*;
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.*;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.yaml.snakeyaml.Yaml;
 
+import com.exasol.projectkeeper.config.ProjectKeeperConfigReader;
 import com.exasol.projectkeeper.shared.config.BuildOptions;
 import com.exasol.projectkeeper.shared.config.BuildOptions.Builder;
 import com.exasol.projectkeeper.shared.config.workflow.*;
@@ -32,6 +36,50 @@ class CiBuildWorkflowGeneratorTest {
         final String content = testee(BuildOptions.builder().build()).createCiBuildWorkflow().getContent();
         assertThat(content,
                 containsString("# Note: test-compile required for multi-module projects to avoid dependency resolution problems"));
+    }
+
+    @Test
+    // [utest->dsn~customize-build-process.customization-comments~1]
+    void preservesCommentsFromConfiguration(@TempDir final Path project) throws IOException {
+        Files.createDirectory(project.resolve(".git"));
+        Files.writeString(project.resolve(".project-keeper.yml"), """
+                # unrelated configuration comment
+                build:
+                  workflows:
+                    - name: ci-build.yml
+                      environment: staging # environment comment
+                      jobs:
+                        - name: build-and-test
+                          permissions:
+                            contents: read # permission comment
+                      stepCustomizations:
+                        - action: INSERT_AFTER # selector comment
+                          job: build-and-test
+                          stepId: setup-java
+                          content:
+                            # inserted comment
+                            id: inserted
+                            uses: actions/checkout@v4 # zizmor: ignore[unpinned-uses]
+                            with:
+                              fetch-depth: 0 # nested comment
+                        - action: REPLACE
+                          job: build-and-test
+                          stepId: build-pk-verify
+                          content:
+                            id: replacement
+                            run: echo ok # replacement comment
+                """);
+        final BuildOptions options = new ProjectKeeperConfigReader().readConfig(project).getCiBuildConfig();
+        final String content = testee(options).createCiBuildWorkflow().getContent();
+        assertAll(
+                () -> assertThat(content, containsString("# inserted comment")),
+                () -> assertThat(content, containsString("# zizmor: ignore[unpinned-uses]")),
+                () -> assertThat(content, containsString("# nested comment")),
+                () -> assertThat(content, containsString("# replacement comment")),
+                () -> assertThat(content, not(containsString("# selector comment"))),
+                () -> assertThat(content, not(containsString("# unrelated configuration comment"))),
+                () -> assertThat(GitHubWorkflowIO.create().loadWorkflow(content).getJob("build-and-test")
+                        .getStep("inserted").getWith(), hasEntry("fetch-depth", 0)));
     }
 
     @Test

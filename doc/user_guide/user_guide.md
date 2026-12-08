@@ -343,6 +343,14 @@ build:
   * `content`: Content of the new step. PK does not validate this. You can use any valid GitHub action using `run` or `uses`, see examples below.
 
 
+Comments on customized step content are preserved in generated workflows. For example, put a zizmor suppression next to the affected step property:
+
+```yaml
+content:
+  id: custom-checkout
+  uses: actions/checkout@v4 # zizmor: ignore[unpinned-uses]
+```
+
 Examples (see also [`.project-keeper.yml`](../../.project-keeper.yml)):
 
 ```yml

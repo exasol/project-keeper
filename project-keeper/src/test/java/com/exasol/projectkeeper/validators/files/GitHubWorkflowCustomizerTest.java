@@ -12,6 +12,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InOrder;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.snakeyaml.engine.v2.nodes.MappingNode;
 
 import com.exasol.projectkeeper.shared.config.workflow.WorkflowStep;
 
@@ -99,6 +100,26 @@ class GitHubWorkflowCustomizerTest {
                 allOf(containsString("# workflow comment"),
                         containsString("# explanation for the customized step"), containsString("# inline comment"),
                         containsString("id: step2")));
+    }
+
+    @Test
+    // [utest->dsn~customize-build-process.customization-comments~1]
+    void preservesBothTemplateAndCustomizationComments() {
+        final var parsed = (MappingNode) GitHubWorkflowIO.create().load("""
+                content:
+                  id: step2 # zizmor: ignore[unpinned-uses]
+                """);
+        final var source = parsed.getValue().get(0);
+        final String result = getCustomizedContent("""
+                jobs:
+                  build:
+                    steps:
+                      - id: step1 # template comment
+                """, workflow -> workflow.getJob("build").replaceStep("step1",
+                WorkflowStep.createStep(Map.of("id", "step2")).withCommentSource(source)));
+        assertThat(result, allOf(containsString("# template comment"),
+                containsString("id: step2 # zizmor: ignore[unpinned-uses]")));
+        GitHubWorkflowIO.create().loadWorkflow(result);
     }
 
     @Test

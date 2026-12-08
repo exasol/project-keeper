@@ -8,6 +8,7 @@ import java.util.*;
 public final class WorkflowStep {
 
     private final Map<String, Object> rawStep;
+    private Object commentSource;
 
     private WorkflowStep(final Map<String, Object> rawStep) {
         this.rawStep = Objects.requireNonNull(rawStep, "rawStep");
@@ -31,6 +32,20 @@ public final class WorkflowStep {
      */
     public static WorkflowStep createStep(final Map<String, Object> buildStep) {
         return new WorkflowStep(buildStep);
+    }
+
+    /** Attach a parser-specific comment source without changing the step values.
+     * @param source comment source
+     * @return this step
+     */
+    public WorkflowStep withCommentSource(final Object source) {
+        this.commentSource = source;
+        return this;
+    }
+
+    /** @return parser-specific comment source, or null */
+    public Object getCommentSource() {
+        return commentSource;
     }
 
     /**
