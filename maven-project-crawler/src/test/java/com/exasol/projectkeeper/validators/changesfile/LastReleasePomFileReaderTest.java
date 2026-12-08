@@ -17,7 +17,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
-import com.exasol.projectkeeper.test.GitRepo;
+import com.exasol.projectkeeper.test.TempGitRepo;
 import com.exasol.projectkeeper.test.TestMavenModel;
 
 class LastReleasePomFileReaderTest {
@@ -37,7 +37,7 @@ class LastReleasePomFileReaderTest {
 
     @Test
     void testSimpleReading() throws IOException, GitAPIException {
-        try (final GitRepo gitRepo = GitRepo.init(this.tempRepo)) {
+        try (final TempGitRepo gitRepo = TempGitRepo.init(this.tempRepo)) {
             final String myContent = makeRelease(gitRepo, "0.1.0", this.tempRepo);
             final Optional<Path> result = runLatestReleasePomFileReader(this.tempRepo);
             assertAll(//
@@ -52,7 +52,7 @@ class LastReleasePomFileReaderTest {
      */
     @Test
     void testWithNestedProject() throws IOException, GitAPIException {
-        try (final GitRepo gitRepo = GitRepo.init(this.tempRepo)) {
+        try (final TempGitRepo gitRepo = TempGitRepo.init(this.tempRepo)) {
             final Path subDir = this.tempRepo.resolve("sub-dir");
             Files.createDirectory(subDir);
             final String myContent = makeRelease(gitRepo, "0.1.0", subDir);
@@ -63,7 +63,7 @@ class LastReleasePomFileReaderTest {
 
     @Test
     void testReadingWithNonReleaseTag() throws IOException, GitAPIException {
-        try (final GitRepo gitRepo = GitRepo.init(this.tempRepo)) {
+        try (final TempGitRepo gitRepo = TempGitRepo.init(this.tempRepo)) {
             final String myContent = makeRelease(gitRepo, "0.1.0", this.tempRepo);
             makeRelease(gitRepo, "jutATag", this.tempRepo);
             final Optional<Path> result = runLatestReleasePomFileReader(this.tempRepo);
@@ -73,7 +73,7 @@ class LastReleasePomFileReaderTest {
 
     @Test
     void testReadingWithTwoRelease() throws IOException, GitAPIException {
-        try (final GitRepo gitRepo = GitRepo.init(this.tempRepo)) {
+        try (final TempGitRepo gitRepo = TempGitRepo.init(this.tempRepo)) {
             makeRelease(gitRepo, "0.1.0", this.tempRepo);
             final String myContent = makeRelease(gitRepo, "0.2.0", this.tempRepo);
             final Optional<Path> result = runLatestReleasePomFileReader(this.tempRepo);
@@ -83,7 +83,7 @@ class LastReleasePomFileReaderTest {
 
     @Test
     void testReadingWithNoCommits() throws GitAPIException {
-        try (final GitRepo gitRepo = GitRepo.init(this.tempRepo)) {
+        try (final TempGitRepo gitRepo = TempGitRepo.init(this.tempRepo)) {
             // avoid warning auto-closeable resource gitRepo is never referenced in body of corresponding try statement
             Objects.requireNonNull(gitRepo);
             final Optional<Path> result = runLatestReleasePomFileReader(this.tempRepo);
@@ -93,7 +93,7 @@ class LastReleasePomFileReaderTest {
 
     @Test
     void testReadingNoRelease() throws GitAPIException, IOException {
-        try (final GitRepo gitRepo = GitRepo.init(this.tempRepo)) {
+        try (final TempGitRepo gitRepo = TempGitRepo.init(this.tempRepo)) {
             makeRelease(gitRepo, "jutATag", this.tempRepo);
             final Optional<Path> result = runLatestReleasePomFileReader(this.tempRepo);
             assertTrue(result.isEmpty());
@@ -102,7 +102,7 @@ class LastReleasePomFileReaderTest {
 
     @Test
     void testCurrentReleaseIsSkipped() throws IOException, GitAPIException {
-        try (final GitRepo gitRepo = GitRepo.init(this.tempRepo)) {
+        try (final TempGitRepo gitRepo = TempGitRepo.init(this.tempRepo)) {
             final String originalContent = makeRelease(gitRepo, "0.1.0", this.tempRepo);
             makeRelease(gitRepo, CURRENT_VERSION, this.tempRepo);
             final Optional<Path> result = runLatestReleasePomFileReader(this.tempRepo);
@@ -112,7 +112,7 @@ class LastReleasePomFileReaderTest {
 
     @Test
     void testInvalidPom() throws IOException, GitAPIException {
-        try (final GitRepo gitRepo = GitRepo.init(this.tempRepo)) {
+        try (final TempGitRepo gitRepo = TempGitRepo.init(this.tempRepo)) {
             Files.writeString(this.tempRepo.resolve("pom.xml"), "<invalid xml");
             gitRepo.addAll().commit().createTag("0.1.0");
             final IllegalStateException exception = assertThrows(IllegalStateException.class,
@@ -124,7 +124,7 @@ class LastReleasePomFileReaderTest {
 
     @Test
     void testMissingParent() throws IOException, GitAPIException {
-        try (final GitRepo gitRepo = GitRepo.init(this.tempRepo)) {
+        try (final TempGitRepo gitRepo = TempGitRepo.init(this.tempRepo)) {
             final TestMavenModel model = new TestMavenModel();
             final Parent parent = new Parent();
             parent.setRelativePath("./missing-parent.pom");
@@ -142,7 +142,7 @@ class LastReleasePomFileReaderTest {
                 CURRENT_VERSION, this.resultDir);
     }
 
-    private String makeRelease(final GitRepo git, final String name, final Path directory)
+    private String makeRelease(final TempGitRepo git, final String name, final Path directory)
             throws IOException, GitAPIException {
         final Path dirForParent = directory.resolve("parent/");
         final TestMavenModel parentPom = new TestMavenModel();

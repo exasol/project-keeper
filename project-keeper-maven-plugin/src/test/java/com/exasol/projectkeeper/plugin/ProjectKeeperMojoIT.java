@@ -26,7 +26,7 @@ import org.junit.jupiter.api.io.TempDir;
 
 import com.exasol.mavenpluginintegrationtesting.MavenIntegrationTestEnvironment;
 import com.exasol.projectkeeper.OsCheck;
-import com.exasol.projectkeeper.test.GitRepo;
+import com.exasol.projectkeeper.test.TempGitRepo;
 import com.exasol.projectkeeper.validators.SecurityMdFileValidator;
 import com.exasol.projectkeeper.validators.pom.PomFileIO;
 
@@ -46,7 +46,7 @@ class ProjectKeeperMojoIT {
 
     @BeforeEach
     void beforeEach(final TestInfo test) throws GitAPIException {
-        try (final GitRepo git = GitRepo.init(this.projectDir)) {
+        try (final TempGitRepo git = TempGitRepo.init(this.projectDir)) {
             // git-commit-id-maven-plugin needs at least one commit
             git.commit("initial commit", true);
         }
@@ -180,7 +180,7 @@ class ProjectKeeperMojoIT {
         verifier.executeGoal("project-keeper:fix");
         verifier.executeGoals(List.of("clean", "install"));
 
-        try (GitRepo git = GitRepo.open(projectDir)) {
+        try (TempGitRepo git = TempGitRepo.open(projectDir)) {
             git.commit("new commit", true);
         }
         final VerificationException exception = assertThrows(VerificationException.class,

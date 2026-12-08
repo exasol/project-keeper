@@ -234,7 +234,7 @@ class ProjectKeeperIT extends ProjectKeeperAbstractMavenIT {
 
     @SuppressWarnings("SameParameterValue")
     private void setupDemoProjectWithDependencyChange(final boolean released) throws IOException, GitAPIException {
-        try (final GitRepo git = GitRepo.open(this.projectDir)) {
+        try (final TempGitRepo git = TempGitRepo.open(this.projectDir)) {
             this.fixture.writePomWithOneDependency("0.1.0", "0.1.0", "3.7.1");
             commitAndMakeTag(git, "0.1.0");
             this.fixture.writePomWithOneDependency("0.2.0", "0.2.0", "3.8.0");
@@ -246,20 +246,20 @@ class ProjectKeeperIT extends ProjectKeeperAbstractMavenIT {
 
     @SuppressWarnings("SameParameterValue")
     private void createTag(final String tag) throws IOException, GitAPIException {
-        try (final GitRepo git = GitRepo.open(this.projectDir)) {
+        try (final TempGitRepo git = TempGitRepo.open(this.projectDir)) {
             commitAndMakeTag(git, tag);
         }
     }
 
     private void setupDemoProjectWithPomAddedInThisVersion() throws IOException, GitAPIException {
-        try (final GitRepo git = GitRepo.open(this.projectDir)) {
+        try (final TempGitRepo git = TempGitRepo.open(this.projectDir)) {
             Files.writeString(this.projectDir.resolve("a-file.txt"), "some content");
             commitAndMakeTag(git, "0.1.0");
             this.fixture.writePomWithOneDependency("0.2.0", "0.2.0");
         }
     }
 
-    private void commitAndMakeTag(final GitRepo git, final String releaseTag) throws GitAPIException {
+    private void commitAndMakeTag(final TempGitRepo git, final String releaseTag) throws GitAPIException {
         git.add("pom.xml");
         git.commit("commit for release " + releaseTag, false);
         git.createTag(releaseTag);

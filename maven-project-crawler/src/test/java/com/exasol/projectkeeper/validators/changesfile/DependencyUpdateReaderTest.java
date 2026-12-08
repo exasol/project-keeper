@@ -24,7 +24,7 @@ import com.exasol.projectkeeper.pom.MavenProjectFromFileReader;
 import com.exasol.projectkeeper.shared.dependencies.BaseDependency.Type;
 import com.exasol.projectkeeper.shared.dependencychanges.DependencyChangeReport;
 import com.exasol.projectkeeper.shared.dependencychanges.UpdatedDependency;
-import com.exasol.projectkeeper.test.GitRepo;
+import com.exasol.projectkeeper.test.TempGitRepo;
 import com.exasol.projectkeeper.test.TestMavenModel;
 
 class DependencyUpdateReaderTest {
@@ -36,7 +36,7 @@ class DependencyUpdateReaderTest {
 
     @Test
     void testReadUpdates() throws GitAPIException, IOException {
-        try (final GitRepo gitRepo = GitRepo.init(this.tempDir)) {
+        try (final TempGitRepo gitRepo = TempGitRepo.init(this.tempDir)) {
             final MavenProject currentProject = createProjectWithDependencyUpdate(gitRepo);
             final DependencyChangeReport result = new DependencyUpdateReader(new MavenProjectFromFileReaderStub(),
                     this.tempDir, currentProject.getModel()).readDependencyChanges();
@@ -47,7 +47,7 @@ class DependencyUpdateReaderTest {
 
     @Test
     void testReadingOldPomFails() throws GitAPIException, IOException, MavenProjectFromFileReader.ReadFailedException {
-        try (final GitRepo gitRepo = GitRepo.init(this.tempDir)) {
+        try (final TempGitRepo gitRepo = TempGitRepo.init(this.tempDir)) {
             final MavenProject currentProject = createProjectWithDependencyUpdate(gitRepo);
             final MavenProjectFromFileReader projectReader = mock(MavenProjectFromFileReader.class);
             doThrow(new MavenProjectFromFileReader.ReadFailedException("", null)).when(projectReader)
@@ -60,14 +60,14 @@ class DependencyUpdateReaderTest {
         }
     }
 
-    private MavenProject createProjectWithDependencyUpdate(final GitRepo gitRepo) throws IOException, GitAPIException {
+    private MavenProject createProjectWithDependencyUpdate(final TempGitRepo gitRepo) throws IOException, GitAPIException {
         makeRelease(gitRepo, "1.0.0", "1.2.3");
         makeRelease(gitRepo, null, "1.2.4");
         return new MavenProjectFromFileReaderStub()
                 .readProject(this.tempDir.resolve("pom.xml").toFile());
     }
 
-    private String makeRelease(final GitRepo git, final String name, final String dependencyVersion)
+    private String makeRelease(final TempGitRepo git, final String name, final String dependencyVersion)
             throws IOException, GitAPIException {
         final TestMavenModel testMavenModel = new TestMavenModel();
         testMavenModel.addDependency(EXAMPLE_ARTIFACT_ID, EXAMPLE_GROUP_ID, "compile", dependencyVersion);
