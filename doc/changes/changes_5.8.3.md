@@ -12,6 +12,12 @@ The upgraded `flatten-maven-plugin` now writes the flattened POM to `<module>/ta
 
 ## Dependency Updates
 
+### Project Keeper Root Project
+
+#### Plugin Dependency Updates
+
+* Updated `org.apache.maven.plugins:maven-enforcer-plugin:3.6.3` to `3.7.0`
+
 ### Project Keeper Shared Model Classes
 
 #### Compile Dependency Updates
