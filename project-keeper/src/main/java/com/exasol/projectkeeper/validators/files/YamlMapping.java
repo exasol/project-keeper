@@ -126,9 +126,9 @@ final class YamlMapping {
     }
 
     void insertIntoSequence(final String key, final int index, final Object value, final Object source) {
-        final Node node = represent(value);
-        applyStepComments(source, node);
-        sequence(key).getValue().add(index, node);
+        final Node nodeToInsert = represent(value);
+        applyStepComments(source, nodeToInsert);
+        sequence(key).getValue().add(index, nodeToInsert);
     }
 
     private static void applyStepComments(final Object source, final Node target) {
