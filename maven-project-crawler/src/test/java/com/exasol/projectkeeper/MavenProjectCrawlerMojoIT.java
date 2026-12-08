@@ -39,10 +39,10 @@ class MavenProjectCrawlerMojoIT {
     static void beforeAll() {
         TEST_ENV.installPlugin(Path
                 .of("../shared-model-classes/target/project-keeper-shared-model-classes-" + CURRENT_VERSION + ".jar")
-                .toFile(), Path.of("../shared-model-classes/.flattened-pom.xml").toFile());
+                .toFile(), Path.of("../shared-model-classes/target/.flattened-pom.xml").toFile());
         TEST_ENV.installPlugin(
                 Path.of("target/project-keeper-java-project-crawler-" + CURRENT_VERSION + ".jar").toFile(),
-                Path.of("./.flattened-pom.xml").toFile());
+                Path.of("target/.flattened-pom.xml").toFile());
     }
 
     // [itest->dsn~eclipse-prefs-java-version~1]

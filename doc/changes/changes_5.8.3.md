@@ -4,6 +4,8 @@ Code name:
 
 ## Summary
 
+The upgraded `flatten-maven-plugin` now writes the flattened POM to `<module>/target/.flattened-pom.xml` instead of `<module>/.flattened-pom.xml`. Update any custom scripts, workflows, or tests that refer to the old location.
+
 ## Features
 
 * ISSUE_NUMBER: description
