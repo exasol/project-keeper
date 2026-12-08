@@ -10,15 +10,24 @@ import org.junit.jupiter.api.Test;
 import com.jparams.verifier.tostring.ToStringVerifier;
 
 import nl.jqno.equalsverifier.EqualsVerifier;
-import nl.jqno.equalsverifier.Warning;
 
 class WorkflowStepTest {
     @Test
     void testEqualsContract() {
         EqualsVerifier.forClass(WorkflowStep.class)
-                // Field commentSource can't be made final
-                .suppress(Warning.NONFINAL_FIELDS)
+                .withIgnoredFields("commentSource")
                 .verify();
+    }
+
+    @Test
+    void commentSourceDoesNotChangeValueEquality() {
+        final WorkflowStep step = WorkflowStep.createStep(Map.of("id", "step-id"));
+        final WorkflowStep sameValues = WorkflowStep.createStep(Map.of("id", "step-id"));
+        final int originalHash = step.hashCode();
+        step.withCommentSource(new Object());
+        assertThat(step, equalTo(sameValues));
+        assertThat(step.hashCode(), equalTo(originalHash));
+        assertThat(step.hashCode(), equalTo(sameValues.hashCode()));
     }
 
     @Test

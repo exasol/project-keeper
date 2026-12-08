@@ -75,7 +75,7 @@ public final class WorkflowStep {
 
     @Override
     public int hashCode() {
-        return Objects.hash(rawStep, commentSource);
+        return Objects.hash(rawStep);
     }
 
     @Override
@@ -90,6 +90,6 @@ public final class WorkflowStep {
             return false;
         }
         final WorkflowStep other = (WorkflowStep) obj;
-        return Objects.equals(rawStep, other.rawStep) && Objects.equals(commentSource, other.commentSource);
+        return Objects.equals(rawStep, other.rawStep);
     }
 }
