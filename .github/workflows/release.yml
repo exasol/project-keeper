@@ -163,6 +163,7 @@ jobs:
           BRANCH_NAME: ${{ github.ref_name }}
       - name: Install Project Keeper
         id: install-project-keeper
+        # Required for running PK verify-release
         run: |
           ./mvnw --batch-mode --threads 1C install \
               -Dmaven.test.skip=true -Dproject-keeper.skip=true \
