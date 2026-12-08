@@ -10,6 +10,10 @@ Release notifications now use the official Slack GitHub Action and Slack message
 
 This release also upgrades Maven Wrapper from `3.10.0` to `3.10.2`.
 
+## Features
+
+* #813: Preserve comments in inserted and replacement workflow steps, including zizmor suppression comments.
+
 ## Security
 
 * #819: Replace unsupported GitHub action for sending Slack messages with the official one.
