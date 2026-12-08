@@ -292,6 +292,30 @@ class CiBuildWorkflowGeneratorTest {
                 "E-PK-CORE-211: GitHub Workflow does not have a job with ID 'missing'. Choose one of ['build-and-test', 'next-java-compatibility', 'ossindex', 'lint-github-actions', 'build', 'start_release']."));
     }
 
+    // [utest->dsn~ci-build-dependency-gate~1]
+    @Test
+    void buildChecksDirectDependencies() {
+        assertDependencyGate(ciBuildContent(BuildOptions.builder()).getJob("build"), "build-and-test");
+    }
+
+    // [utest->dsn~ci-build-dependency-gate~1]
+    @Test
+    void matrixBuildChecksDirectDependencies() {
+        final Builder options = BuildOptions.builder().exasolDbVersions(List.of("v1", "v2"));
+        assertDependencyGate(ciBuildContent(options).getJob("build"), "matrix-build");
+    }
+
+    private void assertDependencyGate(final Job build, final String buildJob) {
+        final Step guard = build.getSteps().get(0);
+        assertAll(() -> assertThat(build.getIfCondition(), equalTo("${{ always() }}")),
+                () -> assertThat(build.getNeeds(), hasItem(buildJob)),
+                () -> assertThat(guard.getId(), equalTo("check-dependency-results")),
+                () -> assertThat(guard.getEnv(), equalTo(Map.of("NEEDS", "${{ toJSON(needs) }}"))),
+                () -> assertThat(guard.getRunCommand(), equalTo("jq -e 'all(.[]; .result == \"success\")' <<< \"$NEEDS\"")),
+                () -> assertThat(build.getSteps().stream().map(Step::getId).toList(),
+                        contains("check-dependency-results", "checkout", "setup-java", "check-release")));
+    }
+
     // [utest->dsn~customize-build-process.remove-job~0]
     @Test
     void removeJobFromCiBuild() {
@@ -302,6 +326,7 @@ class CiBuildWorkflowGeneratorTest {
         assertAll(() -> assertThat(workflow.getJobs(), hasSize(5)),
                 () -> assertThat(workflow.hasJob("next-java-compatibility"), is(false)),
                 () -> assertThat(workflow.getJob("build").getNeeds(), contains("build-and-test", "ossindex", "lint-github-actions")));
+        assertDependencyGate(workflow.getJob("build"), "build-and-test");
     }
 
     @Test
