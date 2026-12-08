@@ -132,6 +132,26 @@ This approach failed because a pom file can express the same thing often in mult
 
 Another problem was, that in multi maven module projects PK enforced the same plugins in all pom files, which is a lot of duplication. That's also true for the current approach, but there it's in files with generated content only. There duplication is not such a problem.
 
+### Java Formatting in Maven Builds
+
+`dsn~maven-java-formatting~1`
+
+PK configures Spotless to check Java formatting in the Maven verify phase and to apply formatting on demand. Spotless reads each module's managed `.settings/org.eclipse.jdt.core.prefs`, the same settings used by the IDE. The formatter version is pinned to keep build output stable.
+
+Rationale: Using the managed Eclipse preferences avoids maintaining a second formatter configuration. Checking the entire source tree prevents formatting drift.
+
+Covers:
+
+* [`req~maven-java-formatting~1`](system_requirements.md#verify-java-formatting)
+
+Needs: impl, utest
+
+#### Formatter Plugin Decision
+
+We chose [Spotless Maven Plugin](https://github.com/diffplug/spotless/tree/main/plugin-maven) over [formatter-maven-plugin](https://code.revelc.net/formatter-maven-plugin/). Both use Eclipse JDT and provide goals to check and fix formatting, but Spotless can read the existing Eclipse `.prefs` file directly. The alternative expects an Eclipse formatter XML profile, so PK would need to generate and maintain that file from the IDE preferences to keep a single source of settings.
+
+Spotless also lets us pin the Eclipse version independently of the plugin version. This gives us control over formatting changes when upgrading the plugin, at the cost of managing two versions. The alternative bundles its Eclipse formatter with the plugin, coupling those upgrades. Spotless has a broader scope and a larger user community, while formatter-maven-plugin is a smaller, more focused project; both were actively maintained when evaluated. Direct reuse of the preferences and independent version control outweighed Spotless's broader scope.
+
 ### Disable Telemetry
 
 #### Disable Telemetry When Running Unit Tests

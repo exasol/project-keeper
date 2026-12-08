@@ -30,6 +30,8 @@ public class PomFileGenerator {
             new SimplePluginTemplateGenerator("maven_templates/sonar-maven-plugin.xml", DEFAULT),
             new SimplePluginTemplateGenerator("maven_templates/maven-toolchains-plugin.xml", DEFAULT),
             new SimplePluginTemplateGenerator("maven_templates/maven-compiler-plugin.xml", DEFAULT),
+            // [impl->dsn~maven-java-formatting~1]
+            new SimplePluginTemplateGenerator("maven_templates/spotless-maven-plugin.xml", DEFAULT),
             new SimplePluginTemplateGenerator("maven_templates/maven-enforcer-plugin.xml", DEFAULT),
             new SimplePluginTemplateGenerator("maven_templates/flatten-maven-plugin.xml", DEFAULT),
             new SimplePluginTemplateGenerator("maven_templates/ossindex-maven-plugin.xml", DEFAULT),

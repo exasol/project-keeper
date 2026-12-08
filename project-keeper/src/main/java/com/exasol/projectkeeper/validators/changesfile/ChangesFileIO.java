@@ -96,15 +96,15 @@ public class ChangesFileIO {
             final ChangesFileSection section = currentSection.build();
             currentSection = null;
             switch (section.getHeading()) {
-            case ChangesFile.SUMMARY_HEADING:
-                builder.summary(section);
-                break;
-            case ChangesFile.DEPENDENCY_UPDATES_HEADING:
-                builder.dependencyChangeSection(section);
-                break;
-            default:
-                builder.addSection(section);
-                break;
+                case ChangesFile.SUMMARY_HEADING:
+                    builder.summary(section);
+                    break;
+                case ChangesFile.DEPENDENCY_UPDATES_HEADING:
+                    builder.dependencyChangeSection(section);
+                    break;
+                default:
+                    builder.addSection(section);
+                    break;
             }
         }
 

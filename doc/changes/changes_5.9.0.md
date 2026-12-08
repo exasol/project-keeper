@@ -1,14 +1,21 @@
-# Project Keeper 5.8.3, released 2026-??-??
+# Project Keeper 5.9.0, released 2026-??-??
 
-Code name: Update Slack GitHub Action
+Code name: Verify Java Source Code Formatting
 
 ## Summary
-
-The upgraded `flatten-maven-plugin` now writes the flattened POM to `<module>/target/.flattened-pom.xml` instead of `<module>/.flattened-pom.xml`. Update any custom scripts, workflows, or tests that refer to the old location.
 
 Release notifications now use the official Slack GitHub Action and Slack message blocks. The notification text and run link remain, but the colored attachment border is no longer displayed. Slack delivery errors now fail the notification step.
 
 This release also upgrades Maven Wrapper from `3.10.0` to `3.10.2`.
+
+## Breaking Changes
+
+* Maven builds now fail when Java code is not formatted according to the managed Eclipse settings (`.settings/org.eclipse.jdt.core.prefs`). Run `./mvnw spotless:apply` once after upgrading to reformat existing code.
+* The upgraded `flatten-maven-plugin` now writes the flattened POM to `<module>/target/.flattened-pom.xml` instead of `<module>/.flattened-pom.xml`. Update any custom scripts, workflows, or tests that refer to the old location.
+
+## Features
+
+* #762: Verify and fix Java formatting with Spotless.
 
 ## Bug Fixes
 
@@ -39,6 +46,7 @@ This release also upgrades Maven Wrapper from `3.10.0` to `3.10.2`.
 
 #### Plugin Dependency Updates
 
+* Added `com.diffplug.spotless:spotless-maven-plugin:3.12.0`
 * Updated `io.github.git-commit-id:git-commit-id-maven-plugin:10.0.1` to `10.0.2`
 * Updated `org.apache.maven.plugins:maven-enforcer-plugin:3.6.3` to `3.7.0`
 * Updated `org.codehaus.mojo:build-helper-maven-plugin:3.6.2` to `3.9.0`
@@ -50,20 +58,21 @@ This release also upgrades Maven Wrapper from `3.10.0` to `3.10.2`.
 
 #### Compile Dependency Updates
 
-* Updated `com.exasol:project-keeper-shared-model-classes:5.8.2` to `5.8.3`
+* Updated `com.exasol:project-keeper-shared-model-classes:5.8.2` to `5.9.0`
 
 #### Runtime Dependency Updates
 
-* Updated `com.exasol:project-keeper-java-project-crawler:5.8.2` to `5.8.3`
+* Updated `com.exasol:project-keeper-java-project-crawler:5.8.2` to `5.9.0`
 
 #### Test Dependency Updates
 
 * Updated `com.exasol:maven-plugin-integration-testing:1.1.5` to `2.0.0`
-* Updated `com.exasol:project-keeper-shared-test-setup:5.8.2` to `5.8.3`
+* Updated `com.exasol:project-keeper-shared-test-setup:5.8.2` to `5.9.0`
 * Updated `org.mockito:mockito-junit-jupiter:5.24.0` to `5.25.0`
 
 #### Plugin Dependency Updates
 
+* Added `com.diffplug.spotless:spotless-maven-plugin:3.12.0`
 * Updated `io.github.git-commit-id:git-commit-id-maven-plugin:10.0.1` to `10.0.2`
 * Updated `org.apache.maven.plugins:maven-enforcer-plugin:3.6.3` to `3.7.0`
 * Updated `org.codehaus.mojo:build-helper-maven-plugin:3.6.2` to `3.9.0`
@@ -76,15 +85,16 @@ This release also upgrades Maven Wrapper from `3.10.0` to `3.10.2`.
 
 #### Compile Dependency Updates
 
-* Updated `com.exasol:project-keeper-core:5.8.2` to `5.8.3`
+* Updated `com.exasol:project-keeper-core:5.8.2` to `5.9.0`
 * Updated `org.apache.maven:maven-model:3.10.0` to `3.10.2`
 
 #### Test Dependency Updates
 
-* Updated `com.exasol:project-keeper-shared-test-setup:5.8.2` to `5.8.3`
+* Updated `com.exasol:project-keeper-shared-test-setup:5.8.2` to `5.9.0`
 
 #### Plugin Dependency Updates
 
+* Added `com.diffplug.spotless:spotless-maven-plugin:3.12.0`
 * Updated `io.github.git-commit-id:git-commit-id-maven-plugin:10.0.1` to `10.0.2`
 * Updated `org.apache.maven.plugins:maven-enforcer-plugin:3.6.3` to `3.7.0`
 * Updated `org.codehaus.mojo:build-helper-maven-plugin:3.6.2` to `3.9.0`
@@ -96,16 +106,17 @@ This release also upgrades Maven Wrapper from `3.10.0` to `3.10.2`.
 
 #### Compile Dependency Updates
 
-* Updated `com.exasol:project-keeper-core:5.8.2` to `5.8.3`
+* Updated `com.exasol:project-keeper-core:5.8.2` to `5.9.0`
 
 #### Test Dependency Updates
 
 * Updated `com.exasol:maven-plugin-integration-testing:1.1.5` to `2.0.0`
-* Updated `com.exasol:project-keeper-shared-test-setup:5.8.2` to `5.8.3`
+* Updated `com.exasol:project-keeper-shared-test-setup:5.8.2` to `5.9.0`
 * Updated `org.mockito:mockito-core:5.24.0` to `5.25.0`
 
 #### Plugin Dependency Updates
 
+* Added `com.diffplug.spotless:spotless-maven-plugin:3.12.0`
 * Updated `io.github.git-commit-id:git-commit-id-maven-plugin:10.0.1` to `10.0.2`
 * Updated `org.apache.maven.plugins:maven-enforcer-plugin:3.6.3` to `3.7.0`
 * Updated `org.codehaus.mojo:build-helper-maven-plugin:3.6.2` to `3.9.0`
@@ -117,18 +128,19 @@ This release also upgrades Maven Wrapper from `3.10.0` to `3.10.2`.
 
 #### Compile Dependency Updates
 
-* Updated `com.exasol:project-keeper-shared-model-classes:5.8.2` to `5.8.3`
+* Updated `com.exasol:project-keeper-shared-model-classes:5.8.2` to `5.9.0`
 * Updated `org.eclipse.jgit:org.eclipse.jgit:7.8.0.202609011348-r` to `7.8.1.202611041320-r`
 
 #### Test Dependency Updates
 
 * Updated `com.exasol:maven-plugin-integration-testing:1.1.5` to `2.0.0`
-* Updated `com.exasol:project-keeper-shared-test-setup:5.8.2` to `5.8.3`
+* Updated `com.exasol:project-keeper-shared-test-setup:5.8.2` to `5.9.0`
 * Updated `org.mockito:mockito-core:5.24.0` to `5.25.0`
 * Updated `org.mockito:mockito-junit-jupiter:5.24.0` to `5.25.0`
 
 #### Plugin Dependency Updates
 
+* Added `com.diffplug.spotless:spotless-maven-plugin:3.12.0`
 * Updated `io.github.git-commit-id:git-commit-id-maven-plugin:10.0.1` to `10.0.2`
 * Updated `org.apache.maven.plugins:maven-enforcer-plugin:3.6.3` to `3.7.0`
 * Updated `org.codehaus.mojo:build-helper-maven-plugin:3.6.2` to `3.9.0`
@@ -140,10 +152,11 @@ This release also upgrades Maven Wrapper from `3.10.0` to `3.10.2`.
 
 #### Compile Dependency Updates
 
-* Updated `com.exasol:project-keeper-shared-model-classes:5.8.2` to `5.8.3`
+* Updated `com.exasol:project-keeper-shared-model-classes:5.8.2` to `5.9.0`
 
 #### Plugin Dependency Updates
 
+* Added `com.diffplug.spotless:spotless-maven-plugin:3.12.0`
 * Updated `io.github.git-commit-id:git-commit-id-maven-plugin:10.0.1` to `10.0.2`
 * Updated `org.apache.maven.plugins:maven-enforcer-plugin:3.6.3` to `3.7.0`
 * Updated `org.codehaus.mojo:flatten-maven-plugin:1.8.0` to `1.10.1`

@@ -83,7 +83,20 @@ class PomFileGeneratorTest {
                                 "ossindex-maven-plugin", "git-commit-id-maven-plugin",
                                 "maven-surefire-plugin", "versions-maven-plugin", "jacoco-maven-plugin",
                                 "error-code-crawler-maven-plugin", "duplicate-finder-maven-plugin",
-                                "maven-artifact-plugin", "maven-toolchains-plugin")));
+                                "maven-artifact-plugin", "maven-toolchains-plugin", "spotless-maven-plugin")));
+    }
+
+    // [utest->dsn~maven-java-formatting~1]
+    @Test
+    void testJavaFormattingPlugin() {
+        final Model pom = runGeneration(List.of(ProjectKeeperModule.DEFAULT), null);
+        final Plugin plugin = pom.getBuild().getPlugins().stream()
+                .filter(p -> p.getArtifactId().equals("spotless-maven-plugin"))
+                .findFirst().orElseThrow();
+        final Xpp3Dom eclipse = ((Xpp3Dom) plugin.getConfiguration()).getChild("java").getChild("eclipse");
+        assertAll(
+                () -> assertThat(eclipse.getChild("file").getValue(), equalTo("${project.basedir}/.settings/org.eclipse.jdt.core.prefs")),
+                () -> assertThat(plugin.getExecutions().get(0).getGoals(), contains("check")));
     }
 
     static Stream<Arguments> testPluginsAddedByModuleCases() {

@@ -126,6 +126,27 @@
                 </configuration>
             </plugin>
             <plugin>
+                <groupId>com.diffplug.spotless</groupId>
+                <artifactId>spotless-maven-plugin</artifactId>
+                <version>3.12.0</version>
+                <configuration>
+                    <java>
+                        <eclipse>
+                            <!-- Red Hat Java 1.59.0 bundles JDT 3.48.100; 4.41 is the latest released Eclipse version and uses JDT 3.47.0. -->
+                            <version>4.41</version>
+                            <file>${project.basedir}/.settings/org.eclipse.jdt.core.prefs</file>
+                        </eclipse>
+                    </java>
+                </configuration>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>check</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-enforcer-plugin</artifactId>
                 <version>3.7.0</version>
