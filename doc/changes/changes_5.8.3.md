@@ -1,14 +1,16 @@
 # Project Keeper 5.8.3, released 2026-??-??
 
-Code name:
+Code name: Update Slack GitHub Action
 
 ## Summary
 
 The upgraded `flatten-maven-plugin` now writes the flattened POM to `<module>/target/.flattened-pom.xml` instead of `<module>/.flattened-pom.xml`. Update any custom scripts, workflows, or tests that refer to the old location.
 
-## Features
+Release notifications now use the official Slack GitHub Action and Slack message blocks. The notification text and run link remain, but the colored attachment border is no longer displayed. Slack delivery errors now fail the notification step.
 
-* ISSUE_NUMBER: description
+## Security
+
+* #819: Replace unsupported GitHub action for sending Slack messages with the official one.
 
 ## Dependency Updates
 
