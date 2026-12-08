@@ -279,9 +279,9 @@ jobs:
           errors: true
           payload: |
             {
-              "text": ${{ toJSON(format('Release build in {0} has {1}', github.repository, job.status == 'failure' && 'failed' || 'cancelled')) }},
+              "text": ${{ toJSON(format('Release build in {0} {1}', github.repository, job.status == 'failure' && 'has failed' || 'was cancelled')) }},
               "blocks": [
-                {"type": "section", "text": {"type": "plain_text", "text": ${{ toJSON(format('Release build in {0} has {1}', github.repository, job.status == 'failure' && 'failed' || 'cancelled')) }}}},
+                {"type": "section", "text": {"type": "plain_text", "text": ${{ toJSON(format('Release build in {0} {1}', github.repository, job.status == 'failure' && 'has failed' || 'was cancelled')) }}}},
                 {"type": "section", "text": {"type": "mrkdwn", "text": ${{ toJSON(format(':x: *{0}* {1} in <{2}/{3}|{3}>', github.workflow, job.status == 'failure' && 'failed' || 'cancelled', github.server_url, github.repository)) }}}},
                 {"type": "context", "elements": [{"type": "mrkdwn", "text": ${{ toJSON(format('<{0}/{1}/actions/runs/{2}|View Run>', github.server_url, github.repository, github.run_id)) }}}]}
               ]
