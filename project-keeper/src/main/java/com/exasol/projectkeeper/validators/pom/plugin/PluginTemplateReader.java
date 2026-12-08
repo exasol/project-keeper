@@ -60,7 +60,6 @@ public class PluginTemplateReader {
         }
     }
 
-
     private InputStream readResource(final String templateResourceName) {
         final InputStream stream = getClass().getClassLoader().getResourceAsStream(templateResourceName);
         if (stream == null) {

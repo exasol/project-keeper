@@ -56,6 +56,20 @@ Covers:
 
 Needs: dsn
 
+##### Verify Java Formatting
+
+`req~maven-java-formatting~1`
+
+PK configures Maven projects to verify Java source formatting during the build and provides a command to fix formatting. The build and IDE use the same formatter settings.
+
+Rationale: Consistent formatting prevents unrelated reformatting changes in later pull requests.
+
+Covers:
+
+* `req~verify-pom-file~1`
+
+Needs: dsn
+
 ##### Disable Telemetry
 
 `req~disable-telemetry~1`

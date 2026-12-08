@@ -10,6 +10,12 @@ Release notifications now use the official Slack GitHub Action and Slack message
 
 This release also upgrades Maven Wrapper from `3.10.0` to `3.10.2`.
 
+Maven builds now check Java formatting using the managed Eclipse settings. Run `./mvnw spotless:apply` to fix formatting; existing projects may need a one-time reformat.
+
+## Features
+
+* #762: Verify and fix Java formatting with Spotless.
+
 ## Security
 
 * #819: Replace unsupported GitHub action for sending Slack messages with the official one.
@@ -35,6 +41,7 @@ This release also upgrades Maven Wrapper from `3.10.0` to `3.10.2`.
 
 #### Plugin Dependency Updates
 
+* Added `com.diffplug.spotless:spotless-maven-plugin:3.12.0`
 * Updated `io.github.git-commit-id:git-commit-id-maven-plugin:10.0.1` to `10.0.2`
 * Updated `org.apache.maven.plugins:maven-enforcer-plugin:3.6.3` to `3.7.0`
 * Updated `org.codehaus.mojo:build-helper-maven-plugin:3.6.2` to `3.9.0`
@@ -60,6 +67,7 @@ This release also upgrades Maven Wrapper from `3.10.0` to `3.10.2`.
 
 #### Plugin Dependency Updates
 
+* Added `com.diffplug.spotless:spotless-maven-plugin:3.12.0`
 * Updated `io.github.git-commit-id:git-commit-id-maven-plugin:10.0.1` to `10.0.2`
 * Updated `org.apache.maven.plugins:maven-enforcer-plugin:3.6.3` to `3.7.0`
 * Updated `org.codehaus.mojo:build-helper-maven-plugin:3.6.2` to `3.9.0`
@@ -81,6 +89,7 @@ This release also upgrades Maven Wrapper from `3.10.0` to `3.10.2`.
 
 #### Plugin Dependency Updates
 
+* Added `com.diffplug.spotless:spotless-maven-plugin:3.12.0`
 * Updated `io.github.git-commit-id:git-commit-id-maven-plugin:10.0.1` to `10.0.2`
 * Updated `org.apache.maven.plugins:maven-enforcer-plugin:3.6.3` to `3.7.0`
 * Updated `org.codehaus.mojo:build-helper-maven-plugin:3.6.2` to `3.9.0`
@@ -102,6 +111,7 @@ This release also upgrades Maven Wrapper from `3.10.0` to `3.10.2`.
 
 #### Plugin Dependency Updates
 
+* Added `com.diffplug.spotless:spotless-maven-plugin:3.12.0`
 * Updated `io.github.git-commit-id:git-commit-id-maven-plugin:10.0.1` to `10.0.2`
 * Updated `org.apache.maven.plugins:maven-enforcer-plugin:3.6.3` to `3.7.0`
 * Updated `org.codehaus.mojo:build-helper-maven-plugin:3.6.2` to `3.9.0`
@@ -125,6 +135,7 @@ This release also upgrades Maven Wrapper from `3.10.0` to `3.10.2`.
 
 #### Plugin Dependency Updates
 
+* Added `com.diffplug.spotless:spotless-maven-plugin:3.12.0`
 * Updated `io.github.git-commit-id:git-commit-id-maven-plugin:10.0.1` to `10.0.2`
 * Updated `org.apache.maven.plugins:maven-enforcer-plugin:3.6.3` to `3.7.0`
 * Updated `org.codehaus.mojo:build-helper-maven-plugin:3.6.2` to `3.9.0`
@@ -140,6 +151,7 @@ This release also upgrades Maven Wrapper from `3.10.0` to `3.10.2`.
 
 #### Plugin Dependency Updates
 
+* Added `com.diffplug.spotless:spotless-maven-plugin:3.12.0`
 * Updated `io.github.git-commit-id:git-commit-id-maven-plugin:10.0.1` to `10.0.2`
 * Updated `org.apache.maven.plugins:maven-enforcer-plugin:3.6.3` to `3.7.0`
 * Updated `org.codehaus.mojo:flatten-maven-plugin:1.8.0` to `1.10.1`
