@@ -45,7 +45,11 @@ public final class WorkflowStep {
         return this;
     }
 
-    /** @return parser-specific comment source, or null */
+    /**
+     * Get the parser-specific comment source or {@code null}.
+     * 
+     * @return parser-specific comment source, or {@code null}
+     */
     public Object getCommentSource() {
         return commentSource;
     }
