@@ -1,16 +1,17 @@
 # Project Keeper 5.9.0, released 2026-??-??
 
-Code name: Update Slack GitHub Action
+Code name: Verify Java Source Code Formatting
 
 ## Summary
-
-The upgraded `flatten-maven-plugin` now writes the flattened POM to `<module>/target/.flattened-pom.xml` instead of `<module>/.flattened-pom.xml`. Update any custom scripts, workflows, or tests that refer to the old location.
 
 Release notifications now use the official Slack GitHub Action and Slack message blocks. The notification text and run link remain, but the colored attachment border is no longer displayed. Slack delivery errors now fail the notification step.
 
 This release also upgrades Maven Wrapper from `3.10.0` to `3.10.2`.
 
-Maven builds now check Java formatting using the managed Eclipse settings. Run `./mvnw spotless:apply` to fix formatting; existing projects may need a one-time reformat.
+## Breaking Changes
+
+* Maven builds now fail when Java code is not formatted according to the managed Eclipse settings (`.settings/org.eclipse.jdt.core.prefs`). Run `./mvnw spotless:apply` once after upgrading to reformat existing code.
+* The upgraded `flatten-maven-plugin` now writes the flattened POM to `<module>/target/.flattened-pom.xml` instead of `<module>/.flattened-pom.xml`. Update any custom scripts, workflows, or tests that refer to the old location.
 
 ## Features
 
