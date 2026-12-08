@@ -1,4 +1,4 @@
-# Project Keeper 5.8.3, released 2026-??-??
+# Project Keeper 5.9.0, released 2026-??-??
 
 Code name: Update Slack GitHub Action
 
@@ -53,16 +53,16 @@ Maven builds now check Java formatting using the managed Eclipse settings. Run `
 
 #### Compile Dependency Updates
 
-* Updated `com.exasol:project-keeper-shared-model-classes:5.8.2` to `5.8.3`
+* Updated `com.exasol:project-keeper-shared-model-classes:5.8.2` to `5.9.0`
 
 #### Runtime Dependency Updates
 
-* Updated `com.exasol:project-keeper-java-project-crawler:5.8.2` to `5.8.3`
+* Updated `com.exasol:project-keeper-java-project-crawler:5.8.2` to `5.9.0`
 
 #### Test Dependency Updates
 
 * Updated `com.exasol:maven-plugin-integration-testing:1.1.5` to `2.0.0`
-* Updated `com.exasol:project-keeper-shared-test-setup:5.8.2` to `5.8.3`
+* Updated `com.exasol:project-keeper-shared-test-setup:5.8.2` to `5.9.0`
 * Updated `org.mockito:mockito-junit-jupiter:5.24.0` to `5.25.0`
 
 #### Plugin Dependency Updates
@@ -80,12 +80,12 @@ Maven builds now check Java formatting using the managed Eclipse settings. Run `
 
 #### Compile Dependency Updates
 
-* Updated `com.exasol:project-keeper-core:5.8.2` to `5.8.3`
+* Updated `com.exasol:project-keeper-core:5.8.2` to `5.9.0`
 * Updated `org.apache.maven:maven-model:3.10.0` to `3.10.2`
 
 #### Test Dependency Updates
 
-* Updated `com.exasol:project-keeper-shared-test-setup:5.8.2` to `5.8.3`
+* Updated `com.exasol:project-keeper-shared-test-setup:5.8.2` to `5.9.0`
 
 #### Plugin Dependency Updates
 
@@ -101,12 +101,12 @@ Maven builds now check Java formatting using the managed Eclipse settings. Run `
 
 #### Compile Dependency Updates
 
-* Updated `com.exasol:project-keeper-core:5.8.2` to `5.8.3`
+* Updated `com.exasol:project-keeper-core:5.8.2` to `5.9.0`
 
 #### Test Dependency Updates
 
 * Updated `com.exasol:maven-plugin-integration-testing:1.1.5` to `2.0.0`
-* Updated `com.exasol:project-keeper-shared-test-setup:5.8.2` to `5.8.3`
+* Updated `com.exasol:project-keeper-shared-test-setup:5.8.2` to `5.9.0`
 * Updated `org.mockito:mockito-core:5.24.0` to `5.25.0`
 
 #### Plugin Dependency Updates
@@ -123,13 +123,13 @@ Maven builds now check Java formatting using the managed Eclipse settings. Run `
 
 #### Compile Dependency Updates
 
-* Updated `com.exasol:project-keeper-shared-model-classes:5.8.2` to `5.8.3`
+* Updated `com.exasol:project-keeper-shared-model-classes:5.8.2` to `5.9.0`
 * Updated `org.eclipse.jgit:org.eclipse.jgit:7.8.0.202609011348-r` to `7.8.1.202611041320-r`
 
 #### Test Dependency Updates
 
 * Updated `com.exasol:maven-plugin-integration-testing:1.1.5` to `2.0.0`
-* Updated `com.exasol:project-keeper-shared-test-setup:5.8.2` to `5.8.3`
+* Updated `com.exasol:project-keeper-shared-test-setup:5.8.2` to `5.9.0`
 * Updated `org.mockito:mockito-core:5.24.0` to `5.25.0`
 * Updated `org.mockito:mockito-junit-jupiter:5.24.0` to `5.25.0`
 
@@ -147,7 +147,7 @@ Maven builds now check Java formatting using the managed Eclipse settings. Run `
 
 #### Compile Dependency Updates
 
-* Updated `com.exasol:project-keeper-shared-model-classes:5.8.2` to `5.8.3`
+* Updated `com.exasol:project-keeper-shared-model-classes:5.8.2` to `5.9.0`
 
 #### Plugin Dependency Updates
 
