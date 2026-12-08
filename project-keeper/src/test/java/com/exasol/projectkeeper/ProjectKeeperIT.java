@@ -11,12 +11,10 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
-import org.eclipse.jgit.api.Git;
 import org.eclipse.jgit.api.errors.GitAPIException;
 import org.junit.jupiter.api.*;
 
-import com.exasol.projectkeeper.test.MavenProjectFixture;
-import com.exasol.projectkeeper.test.TestMavenModel;
+import com.exasol.projectkeeper.test.*;
 import com.exasol.projectkeeper.validators.SecurityMdFileValidator;
 
 /**
@@ -236,7 +234,7 @@ class ProjectKeeperIT extends ProjectKeeperAbstractMavenIT {
 
     @SuppressWarnings("SameParameterValue")
     private void setupDemoProjectWithDependencyChange(final boolean released) throws IOException, GitAPIException {
-        try (final Git git = Git.open(this.projectDir.toFile())) {
+        try (final GitRepo git = GitRepo.open(this.projectDir)) {
             this.fixture.writePomWithOneDependency("0.1.0", "0.1.0", "3.7.1");
             commitAndMakeTag(git, "0.1.0");
             this.fixture.writePomWithOneDependency("0.2.0", "0.2.0", "3.8.0");
@@ -248,23 +246,23 @@ class ProjectKeeperIT extends ProjectKeeperAbstractMavenIT {
 
     @SuppressWarnings("SameParameterValue")
     private void createTag(final String tag) throws IOException, GitAPIException {
-        try (final Git git = Git.open(this.projectDir.toFile())) {
+        try (final GitRepo git = GitRepo.open(this.projectDir)) {
             commitAndMakeTag(git, tag);
         }
     }
 
     private void setupDemoProjectWithPomAddedInThisVersion() throws IOException, GitAPIException {
-        try (final Git git = Git.open(this.projectDir.toFile())) {
+        try (final GitRepo git = GitRepo.open(this.projectDir)) {
             Files.writeString(this.projectDir.resolve("a-file.txt"), "some content");
             commitAndMakeTag(git, "0.1.0");
             this.fixture.writePomWithOneDependency("0.2.0", "0.2.0");
         }
     }
 
-    private void commitAndMakeTag(final Git git, final String releaseTag) throws GitAPIException {
-        git.add().addFilepattern("pom.xml").call();
-        git.commit().setMessage("commit for release " + releaseTag).call();
-        git.tag().setName(releaseTag).call();
+    private void commitAndMakeTag(final GitRepo git, final String releaseTag) throws GitAPIException {
+        git.add("pom.xml");
+        git.commit("commit for release " + releaseTag, false);
+        git.createTag(releaseTag);
     }
 
     @Test
