@@ -42,23 +42,6 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Test release Slack notification on pull requests
-        id: test-release-slack-notification
-        if: ${{ github.event_name == 'pull_request' }}
-        uses: slackapi/slack-github-action@0bc3581177d9a0f8d555e07689384b376528e8fa
-        with:
-          webhook: ${{ secrets.INTEGRATION_TEAM_SLACK_NOTIFICATION_WEBHOOK }}
-          webhook-type: incoming-webhook
-          errors: true
-          payload: |
-            {
-              "text": ${{ toJSON(format('Test release notification for {0}: {1}', github.repository, github.event.pull_request.html_url)) }},
-              "blocks": [
-                {"type": "section", "text": {"type": "plain_text", "text": ${{ toJSON(format('Test release notification for {0} (pretext)', github.repository)) }}}},
-                {"type": "section", "text": {"type": "mrkdwn", "text": ${{ toJSON(format('{0} test notification for pull request {1}', github.workflow, github.event.pull_request.html_url)) }}}},
-                {"type": "context", "elements": [{"type": "mrkdwn", "text": ${{ toJSON(format('<{0}/{1}/actions/runs/{2}|View Run>', github.server_url, github.repository, github.run_id)) }}}]}
-              ]
-            }
       - name: Set up JDKs
         id: setup-java
         uses: actions/setup-java@v6
