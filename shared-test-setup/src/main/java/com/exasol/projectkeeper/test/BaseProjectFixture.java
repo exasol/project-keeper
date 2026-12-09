@@ -8,7 +8,6 @@ import java.util.Arrays;
 import java.util.concurrent.TimeUnit;
 import java.util.logging.Logger;
 
-import org.eclipse.jgit.api.Git;
 import org.eclipse.jgit.api.errors.GitAPIException;
 
 import com.exasol.projectkeeper.shared.config.ProjectKeeperConfig.Builder;
@@ -17,7 +16,7 @@ abstract class BaseProjectFixture implements AutoCloseable {
     private static final Logger LOG = Logger.getLogger(BaseProjectFixture.class.getName());
     private static final Duration PROCESS_TIMEOUT = Duration.ofSeconds(120);
     protected final Path projectDir;
-    private Git gitRepo;
+    private TempGitRepo gitRepo;
 
     protected BaseProjectFixture(final Path projectDir) {
         this.projectDir = projectDir;
@@ -25,7 +24,7 @@ abstract class BaseProjectFixture implements AutoCloseable {
 
     public void gitInit() {
         try {
-            this.gitRepo = Git.init().setDirectory(this.projectDir.toFile()).setInitialBranch("main").call();
+            this.gitRepo = TempGitRepo.init(this.projectDir);
         } catch (final IllegalStateException | GitAPIException exception) {
             throw new AssertionError("Error running git init: " + exception.getMessage(), exception);
         }
@@ -33,9 +32,7 @@ abstract class BaseProjectFixture implements AutoCloseable {
 
     public void gitAddCommitTag(final String tagName) {
         try {
-            this.gitRepo.add().addFilepattern(".").call();
-            this.gitRepo.commit().setMessage("Prepare release " + tagName).call();
-            this.gitRepo.tag().setName(tagName).call();
+            this.gitRepo.add(".").commit("Prepare release " + tagName, false).createTag(tagName);
         } catch (final GitAPIException exception) {
             throw new AssertionError("Error running git add/commit/tag: " + exception.getMessage(), exception);
         }
