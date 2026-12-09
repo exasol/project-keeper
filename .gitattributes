@@ -14,6 +14,11 @@ doc/images/.svg                      linguist-generated=true
 .github/workflows/dependencies_check.yml   linguist-generated=true
 .github/zizmor.yml                         linguist-generated=true
 
+**/src/test/resources/logging.properties   linguist-generated=true
+**/versionsMavenPluginRules.xml            linguist-generated=true
+project-keeper/src/main/resources/templates/src/test/resources/logging.properties linguist-generated=false
+project-keeper/src/main/resources/templates/versionsMavenPluginRules.xml          linguist-generated=false
+
 project-keeper-cli/.settings/org.eclipse.jdt.core.prefs                          linguist-generated=true
 project-keeper-cli/.settings/org.eclipse.jdt.ui.prefs                            linguist-generated=true
 project-keeper-maven-plugin/.settings/org.eclipse.jdt.core.prefs                 linguist-generated=true
