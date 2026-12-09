@@ -4,6 +4,10 @@ import java.util.*;
 
 /**
  * A build step in a GitHub workflow.
+ * <p>
+ * The parser-specific comment source is mutable because it is attached after the validated step is created. It is
+ * excluded from equality and hashing because it is metadata, not part of the step's values; attaching it must not
+ * change the identity of an otherwise equivalent step.
  */
 public final class WorkflowStep {
 
@@ -47,7 +51,7 @@ public final class WorkflowStep {
 
     /**
      * Get the parser-specific comment source or {@code null}.
-     * 
+     *
      * @return parser-specific comment source, or {@code null}
      */
     public Object getCommentSource() {

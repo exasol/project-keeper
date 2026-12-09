@@ -83,6 +83,41 @@ class CiBuildWorkflowGeneratorTest {
     }
 
     @Test
+    // [utest->dsn~customize-build-process.customization-comments~1]
+    void associatesCommentsWithTheCorrectWorkflow(@TempDir final Path project) throws IOException {
+        Files.createDirectory(project.resolve(".git"));
+        Files.writeString(project.resolve(".project-keeper.yml"), """
+                build:
+                  workflows:
+                    - name: ci-build.yml
+                      stepCustomizations:
+                        - action: INSERT_AFTER
+                          job: build-and-test
+                          stepId: checkout
+                          content:
+                            id: ci-custom
+                            run: echo ci # ci comment
+                    - name: dependencies_check.yml
+                      stepCustomizations:
+                        - action: INSERT_AFTER
+                          job: check_dependencies
+                          stepId: checkout
+                          content:
+                            id: dependencies-custom
+                            run: echo dependencies # dependencies comment
+                """);
+        final BuildOptions options = new ProjectKeeperConfigReader().readConfig(project).getCiBuildConfig();
+        final CiBuildWorkflowGenerator generator = testee(options);
+        final String ciWorkflow = generator.createCiBuildWorkflow().getContent();
+        final String dependenciesWorkflow = generator.createDependenciesCheckWorkflow().getContent();
+        assertAll(
+                () -> assertThat(ciWorkflow, containsString("run: echo ci # ci comment")),
+                () -> assertThat(ciWorkflow, not(containsString("# dependencies comment"))),
+                () -> assertThat(dependenciesWorkflow, containsString("run: echo dependencies # dependencies comment")),
+                () -> assertThat(dependenciesWorkflow, not(containsString("# ci comment"))));
+    }
+
+    @Test
     void doesNotModifyOnTrigger() {
         final GitHubWorkflow workflow = ciBuildContent(BuildOptions.builder().runnerOs("my-runner-os"));
         assertThat(workflow.getOnTrigger(), hasKey("push"));

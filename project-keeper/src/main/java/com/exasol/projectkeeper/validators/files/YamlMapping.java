@@ -8,6 +8,7 @@ import org.snakeyaml.engine.v2.common.FlowStyle;
 import org.snakeyaml.engine.v2.nodes.*;
 import org.snakeyaml.engine.v2.representer.StandardRepresenter;
 
+/** Provides access to and modification of a YAML mapping while preserving comments on affected nodes. */
 final class YamlMapping {
     private final MappingNode node;
 
@@ -132,7 +133,8 @@ final class YamlMapping {
     }
 
     private static void applyStepComments(final Object source, final Node target) {
-        if (source instanceof final NodeTuple tuple && (hasComments(tuple.getKeyNode()) || hasComments(tuple.getValueNode()))) {
+        if (source instanceof final NodeTuple tuple
+                && (hasComments(tuple.getKeyNode()) || hasComments(tuple.getValueNode()))) {
             useBlockStyle(target);
             copyComments(tuple.getValueNode(), target);
             // Comments on the content key describe the step, not a workflow key.
@@ -194,21 +196,21 @@ final class YamlMapping {
         return ((ScalarNode) node).getValue();
     }
 
+    /** Merges comments recursively, matching mapping entries by key and sequence items by position. */
     private static void copyComments(final Node source, final Node target) {
         copyDirectComments(source, target);
         if (source instanceof final MappingNode sourceMapping
                 && target instanceof final MappingNode targetMapping) {
             targetMapping.getValue().forEach(targetEntry -> sourceMapping.getValue().stream()
-                    .filter(sourceEntry -> scalar(sourceEntry.getKeyNode())
-                            .equals(scalar(targetEntry.getKeyNode())))
+                    .filter(sourceEntry -> scalar(sourceEntry.getKeyNode()).equals(scalar(targetEntry.getKeyNode())))
                     .findFirst()
                     .ifPresent(sourceEntry -> {
-                        moveConflictingInlineComments(sourceEntry.getValueNode(), targetEntry.getValueNode(),
-                                targetEntry.getKeyNode());
+                        moveConflictingInlineComments(sourceEntry.getValueNode(), targetEntry.getValueNode(), targetEntry.getKeyNode());
                         copyComments(sourceEntry.getKeyNode(), targetEntry.getKeyNode());
                         copyComments(sourceEntry.getValueNode(), targetEntry.getValueNode());
                     }));
-        } else if (source instanceof final SequenceNode sourceSequence && target instanceof final SequenceNode targetSequence) {
+        } else if (source instanceof final SequenceNode sourceSequence
+                && target instanceof final SequenceNode targetSequence) {
             for (int i = 0; i < Math.min(sourceSequence.getValue().size(), targetSequence.getValue().size()); i++) {
                 copyComments(sourceSequence.getValue().get(i), targetSequence.getValue().get(i));
             }
@@ -230,6 +232,7 @@ final class YamlMapping {
                 && sequence.getValue().stream().anyMatch(YamlMapping::hasComments);
     }
 
+    /** Uses block style recursively so nested comments can be emitted in the generated YAML. */
     private static void useBlockStyle(final Node node) {
         if (node instanceof final MappingNode mapping) {
             mapping.setFlowStyle(FlowStyle.BLOCK);
@@ -240,9 +243,12 @@ final class YamlMapping {
         }
     }
 
+    /** Moves an existing inline comment above the key when the incoming value also has one. */
     private static void moveConflictingInlineComments(final Node source, final Node target, final Node key) {
-        if (source.getInLineComments() != null && !source.getInLineComments().isEmpty()
-                && target.getInLineComments() != null && !target.getInLineComments().isEmpty()) {
+        if (source.getInLineComments() != null
+                && !source.getInLineComments().isEmpty()
+                && target.getInLineComments() != null
+                && !target.getInLineComments().isEmpty()) {
             final List<CommentLine> blocks = copy(key.getBlockComments());
             target.getInLineComments().forEach(comment -> blocks.add(new CommentLine(comment.getStartMark(),
                     comment.getEndMark(), comment.getValue(), CommentType.BLOCK)));
@@ -251,6 +257,7 @@ final class YamlMapping {
         }
     }
 
+    /** Merges comments on two nodes, moving an existing inline comment to a block if necessary. */
     private static void copyDirectComments(final Node source, final Node target) {
         final List<CommentLine> blocks = copy(target.getBlockComments());
         blocks.addAll(copy(source.getBlockComments()));
