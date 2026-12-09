@@ -620,12 +620,12 @@ Needs: impl, utest
 #### Preserve Customization Comments
 `dsn~customize-build-process.customization-comments~1`
 
-PK reads validated configuration values using the existing object mapping and associates step customization nodes from a comment-aware parse with those values. When applying a customization, PK transfers comments from the corresponding step content nodes to generated workflow nodes, preserving template comments as well. Configuration selectors are not copied into the workflow.
+PK reads validated configuration values using the existing object mapping and associates step customization nodes from a comment-aware parse with those values. When applying a customization, PK transfers comments from the corresponding step content nodes to generated workflow nodes, preserving template comments as well. Comments on other configuration fields, including workflow environments and job permissions, are not transferred.
 
 Rationale: Keeping values and comments separate preserves configuration semantics while allowing suppressions and explanations to stay with the affected workflow content.
 
 Covers:
-* [`req~preserve-customization-comments~1`](system_requirements.md#preserve-customization-comments)
+* [`req~preserve-customization-comments~2`](system_requirements.md#preserve-customization-comments)
 
 Needs: impl, utest
 

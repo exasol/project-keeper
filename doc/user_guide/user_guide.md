@@ -342,7 +342,7 @@ build:
   * `stepId`: ID of the step to replace or after which to insert the new step
   * `content`: Content of the new step. PK does not validate this. You can use any valid GitHub action using `run` or `uses`, see examples below.
 
-Comments on customized step content are preserved in generated workflows. For example, put a zizmor suppression next to the affected step property:
+Comments on the `content` of inserted or replacement steps are preserved in generated workflows. Comments on other configuration fields, including workflow environments and job permissions, are not transferred. For example, put a zizmor suppression next to the affected step property:
 
 ```yaml
 content:
