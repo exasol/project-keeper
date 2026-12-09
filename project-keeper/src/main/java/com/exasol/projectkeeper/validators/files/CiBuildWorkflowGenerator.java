@@ -136,7 +136,7 @@ class CiBuildWorkflowGenerator {
                 ossindexAuditScript()));
     }
 
-    // [impl->dsn~ossindex-audit-completeness~1]
+    // [impl->dsn~ossindex-audit-success~1,dsn~ossindex-audit-failure~1]
     private String ossindexAuditScript() {
         return """
                 audit_log=$(mktemp)

@@ -208,9 +208,26 @@ Covers:
 Needs: impl, utest
 
 ### Detect Incomplete OSS Index Audits
-`dsn~ossindex-audit-completeness~1`
 
-The workflow generator supplies one shared audit script with the same Maven arguments for CI and the weekly check. Each generated audit step streams the complete combined Maven output to the job log and a temporary file. After Maven finishes, the step preserves failures from Maven or output capture and fails if the file contains the OSS Index missing-credentials or component-report fetch warning. The temporary file is removed on exit; credentials remain in the existing environment variables.
+The workflow generator supplies one shared audit script with the same Maven arguments for CI and the weekly check.
+
+#### Successful Audit
+`dsn~ossindex-audit-success~1`
+
+Each generated audit step streams the complete combined Maven output to the job log and a temporary file. When Maven and output capture succeed and no module reports missing credentials or a component-report fetch failure, the step succeeds. The temporary file is removed on exit.
+
+Rationale:
+
+A successful scan must allow the workflow to proceed while leaving its output visible.
+
+Covers:
+* `req~ossindex-audit-completeness~1`
+Needs: impl
+
+#### Failed or Incomplete Audit
+`dsn~ossindex-audit-failure~1`
+
+If Maven or output capture fails, or any module reports missing credentials or a component-report fetch failure, the audit step fails. It preserves a nonzero Maven or output capture exit status and checks the complete output even when a later module succeeds.
 
 Rationale:
 
