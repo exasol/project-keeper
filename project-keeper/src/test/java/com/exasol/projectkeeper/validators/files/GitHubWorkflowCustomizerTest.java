@@ -35,6 +35,17 @@ class GitHubWorkflowCustomizerTest {
     }
 
     @Test
+    void doesNotDuplicateGeneratedCommentWithWindowsLineEndings() {
+        final String yaml = """
+                # Generated and maintained by https://github.com/exasol/project-keeper
+                jobs:
+                  build:
+                    steps:
+                """;
+        assertThat(getCustomizedContent(yaml.replace("\n", "\r\n")), equalTo(yaml));
+    }
+
+    @Test
     void noChangesWithEmptyCustomizerList() {
         assertThat(getCustomizedContent("""
                 jobs:

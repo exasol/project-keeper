@@ -25,9 +25,10 @@ class GitHubWorkflowCustomizer implements ContentCustomizingTemplate.ContentCust
 
     @Override
     public String customizeContent(final String content) {
-        final GitHubWorkflow workflow = yaml.loadWorkflow(content.startsWith(GENERATED_COMMENT)
-                ? content.substring(GENERATED_COMMENT.length())
-                : content);
+        final String normalizedContent = content.replace("\r\n", "\n");
+        final GitHubWorkflow workflow = yaml.loadWorkflow(normalizedContent.startsWith(GENERATED_COMMENT)
+                ? normalizedContent.substring(GENERATED_COMMENT.length())
+                : normalizedContent);
         customizeWorkflow(workflow);
         return GENERATED_COMMENT + yaml.dumpWorkflow(workflow);
     }
