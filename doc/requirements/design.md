@@ -624,7 +624,6 @@ PK reads validated configuration values using the existing object mapping and as
 
 Rationale: Keeping values and comments separate preserves configuration semantics while allowing suppressions and explanations to stay with the affected workflow content.
 
-
 Covers:
 * [`req~preserve-customization-comments~1`](system_requirements.md#preserve-customization-comments)
 

@@ -525,7 +525,7 @@ Needs: dsn
 #### Preserve Customization Comments
 `req~preserve-customization-comments~1`
 
-PK preserves comments associated with workflow customization content when generating workflows, including comments on inserted or replacement steps. Comments on configuration-only fields are not transferred.
+PK preserves comments associated with workflow customization content when generating workflows, including comments on inserted or replacement steps. Comments on configuration-only fields like `runnerOs` or `exasolDbVersions` are not transferred.
 
 Rationale: Projects need to document workflow customizations and suppress accepted zizmor findings at the affected workflow nodes.
 
