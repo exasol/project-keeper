@@ -404,6 +404,12 @@ PK also generates Maven Wrapper files (`mvnw`, `mvnw.cmd`, and `.mvn/wrapper/mav
 
 All Maven Wrapper commands in this guide use the Linux and macOS form (`./mvnw ...`). On Windows, replace that prefix with `.\mvnw.cmd`, retaining the remaining arguments.
 
+### Java Formatting
+
+Project Keeper configures Spotless to check Java source and test formatting during `./mvnw verify`. To check formatting without running the complete build, run `./mvnw spotless:check`. To fix formatting, run `./mvnw spotless:apply` and review the resulting changes. The first run in an existing project can reformat many files.
+
+Spotless and Eclipse-based IDEs use the managed `.settings/org.eclipse.jdt.core.prefs` in each Maven module.
+
 ### Overriding Defaults
 
 If a configuration in `pk_generated_parent.pom` does not apply to your project you can override it in `pom.xml`.

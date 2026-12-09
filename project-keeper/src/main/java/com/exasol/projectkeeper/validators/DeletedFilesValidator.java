@@ -19,9 +19,8 @@ import com.exasol.projectkeeper.validators.finding.ValidationFinding;
 public class DeletedFilesValidator implements Validator {
     private static final String RELEASE_DROID_WORKFLOW_WARNING = "Release-droid workflows are replaced by release.yml";
     private static final String GITHUB_WORKFLOWS = ".github/workflows";
-    private static final String DEPENDENCY_UPDATE_WORKFLOW_REMOVAL_REASON =
-            "The dependency update workflow was removed; vulnerabilities are monitored by Dependabot";
-    private static final Map<Path, String> FILES_THAT_MUST_NOT_EXIST = Map.of(//
+    private static final String DEPENDENCY_UPDATE_WORKFLOW_REMOVAL_REASON = "The dependency update workflow was removed; vulnerabilities are monitored by Dependabot";
+    private static final Map<Path, String> FILES_THAT_MUST_NOT_EXIST = Map.of(
             Path.of(GITHUB_WORKFLOWS, "release_droid_print_quick_checksum.yml"), RELEASE_DROID_WORKFLOW_WARNING,
             Path.of(GITHUB_WORKFLOWS, "release_droid_release_on_maven_central.yml"), RELEASE_DROID_WORKFLOW_WARNING,
             Path.of(GITHUB_WORKFLOWS, "release_droid_upload_github_release_assets.yml"), RELEASE_DROID_WORKFLOW_WARNING,
