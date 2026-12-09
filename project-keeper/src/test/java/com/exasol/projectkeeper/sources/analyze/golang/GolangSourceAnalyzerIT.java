@@ -128,9 +128,15 @@ class GolangSourceAnalyzerIT {
                 .type(Type.TEST)
                 .licenses(List.of(new License("MIT", "https://github.com/go-yaml/yaml/blob/v3.0.1/LICENSE")))
                 .build();
+        // go-licenses can identify the license from the module cache even when its URL lookup fails.
+        final ProjectDependency yamlDependencyWithUnknownUrl = ProjectDependency.builder().name("gopkg.in/yaml.v3")
+                .type(Type.TEST)
+                .licenses(List.of(new License("MIT", "Unknown")))
+                .build();
         assertAll(
                 () -> assertThat(analyzedProject.getDependencies().getDependencies(), hasItem(compileDependency)),
-                () -> assertThat(analyzedProject.getDependencies().getDependencies(), hasItem(yamlDependency)));
+                () -> assertThat(analyzedProject.getDependencies().getDependencies(),
+                        anyOf(hasItem(yamlDependency), hasItem(yamlDependencyWithUnknownUrl))));
     }
 
     private void prepareProjectFiles(final Path moduleDir) {
