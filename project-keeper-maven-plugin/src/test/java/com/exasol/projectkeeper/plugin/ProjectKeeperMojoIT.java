@@ -48,7 +48,7 @@ class ProjectKeeperMojoIT {
     void beforeEach(final TestInfo test) throws GitAPIException {
         try (final TempGitRepo git = TempGitRepo.init(this.projectDir)) {
             // git-commit-id-maven-plugin needs at least one commit
-            git.commit("initial commit", true);
+            git.commitAllowEmpty("initial commit");
         }
         new MvnProjectWithProjectKeeperPluginWriter(CURRENT_VERSION)
                 .addDependency("org.slf4j", "slf4j-api", ORIGINAL_SLF4J_VERSION)
@@ -181,7 +181,7 @@ class ProjectKeeperMojoIT {
         verifier.executeGoals(List.of("clean", "install"));
 
         try (TempGitRepo git = TempGitRepo.open(projectDir)) {
-            git.commit("new commit", true);
+            git.commitAllowEmpty("new commit");
         }
         final VerificationException exception = assertThrows(VerificationException.class,
                 () -> verifier.executeGoals(List.of("clean", "verify", "artifact:compare")));

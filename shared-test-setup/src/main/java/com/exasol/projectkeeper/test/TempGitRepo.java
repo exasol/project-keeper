@@ -47,10 +47,18 @@ public final class TempGitRepo implements AutoCloseable {
     }
 
     public TempGitRepo commit() throws GitAPIException {
-        return commit("default commit message", false);
+        return commit("default commit message");
     }
 
-    public TempGitRepo commit(final String message, final boolean allowEmpty) throws GitAPIException {
+    public TempGitRepo commit(final String message) throws GitAPIException {
+        return this.commit(message, false);
+    }
+
+    public TempGitRepo commitAllowEmpty(final String message) throws GitAPIException {
+        return this.commit(message, true);
+    }
+
+    private TempGitRepo commit(final String message, final boolean allowEmpty) throws GitAPIException {
         this.git.commit().setSign(false).setMessage(message).setAllowEmpty(allowEmpty).call();
         return this;
     }
