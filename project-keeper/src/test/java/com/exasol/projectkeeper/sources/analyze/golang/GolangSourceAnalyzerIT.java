@@ -115,8 +115,8 @@ class GolangSourceAnalyzerIT {
     }
 
     @Test
-    void testWithYamlTestDependencyWithoutCachedModuleScan() {
-        this.fixture.prepareProjectFilesWithYamlTestDependency();
+    void testWithTestOnlyDependencyWithoutCachedModuleScan() {
+        this.fixture.prepareProjectFilesWithTestOnlyDependency();
         final ProjectKeeperConfig config = this.fixture.createDefaultConfig().build();
         final AnalyzedSource analyzedProject = analyzeSingleProject(config);
         final ProjectDependency compileDependency = ProjectDependency.builder()
@@ -124,19 +124,13 @@ class GolangSourceAnalyzerIT {
                 .type(Type.COMPILE)
                 .licenses(List.of(new License("MIT", "https://github.com/exasol/exasol-driver-go/blob/v0.4.3/LICENSE")))
                 .build();
-        final ProjectDependency yamlDependency = ProjectDependency.builder().name("gopkg.in/yaml.v3")
+        final ProjectDependency testDependency = ProjectDependency.builder().name("github.com/google/uuid")
                 .type(Type.TEST)
-                .licenses(List.of(new License("MIT", "https://github.com/go-yaml/yaml/blob/v3.0.1/LICENSE")))
-                .build();
-        // go-licenses can identify the license from the module cache even when its URL lookup fails.
-        final ProjectDependency yamlDependencyWithUnknownUrl = ProjectDependency.builder().name("gopkg.in/yaml.v3")
-                .type(Type.TEST)
-                .licenses(List.of(new License("MIT", "Unknown")))
+                .licenses(List.of(new License("BSD-3-Clause", "https://github.com/google/uuid/blob/v1.6.0/LICENSE")))
                 .build();
         assertAll(
                 () -> assertThat(analyzedProject.getDependencies().getDependencies(), hasItem(compileDependency)),
-                () -> assertThat(analyzedProject.getDependencies().getDependencies(),
-                        anyOf(hasItem(yamlDependency), hasItem(yamlDependencyWithUnknownUrl))));
+                () -> assertThat(analyzedProject.getDependencies().getDependencies(), hasItem(testDependency)));
     }
 
     private void prepareProjectFiles(final Path moduleDir) {
