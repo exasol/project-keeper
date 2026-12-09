@@ -14,10 +14,21 @@ doc/images/.svg                      linguist-generated=true
 .github/workflows/dependencies_check.yml   linguist-generated=true
 .github/zizmor.yml                         linguist-generated=true
 
-**/src/test/resources/logging.properties   linguist-generated=true
-**/versionsMavenPluginRules.xml            linguist-generated=true
-project-keeper/src/main/resources/templates/src/test/resources/logging.properties linguist-generated=false
-project-keeper/src/main/resources/templates/versionsMavenPluginRules.xml          linguist-generated=false
+maven-project-crawler/src/test/resources/logging.properties
+project-keeper-cli/src/test/resources/logging.properties
+project-keeper-maven-plugin/src/test/resources/logging.properties
+project-keeper/src/test/resources/logging.properties
+shared-model-classes/src/test/resources/logging.properties
+shared-test-setup/src/test/resources/logging.properties
+
+maven-project-crawler/versionsMavenPluginRules.xml
+project-keeper-cli/versionsMavenPluginRules.xml
+project-keeper-maven-plugin/versionsMavenPluginRules.xml
+project-keeper/versionsMavenPluginRules.xml
+project-keeper/target/classes/templates/versionsMavenPluginRules.xml
+shared-model-classes/versionsMavenPluginRules.xml
+shared-test-setup/versionsMavenPluginRules.xml
+versionsMavenPluginRules.xml
 
 project-keeper-cli/.settings/org.eclipse.jdt.core.prefs                          linguist-generated=true
 project-keeper-cli/.settings/org.eclipse.jdt.ui.prefs                            linguist-generated=true
