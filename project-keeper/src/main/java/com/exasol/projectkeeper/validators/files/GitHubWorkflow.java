@@ -157,7 +157,7 @@ class GitHubWorkflow {
         public void replaceStep(final String stepId, final WorkflowStep step) {
             final int index = findStepIndex(stepId);
             LOG.fine(() -> "Replacing step '" + stepId + "' at index " + index + " with step '" + step.getId() + "'");
-            rawJob.replaceInSequence(STEPS_KEY, index, step.getRawStep());
+            rawJob.replaceInSequence(STEPS_KEY, index, step.getRawStep(), step.getCommentSource());
         }
 
         // [impl->dsn~customize-build-process.insert-step-after~0]
@@ -165,7 +165,7 @@ class GitHubWorkflow {
             final int index = findStepIndex(stepId);
             LOG.fine(() -> "Inserting step '" + step.getId() + "' at index " + (index + 1) + " after step '" + stepId
                     + "'");
-            rawJob.insertIntoSequence(STEPS_KEY, index + 1, step.getRawStep());
+            rawJob.insertIntoSequence(STEPS_KEY, index + 1, step.getRawStep(), step.getCommentSource());
         }
 
         private int findStepIndex(final String stepId) {

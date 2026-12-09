@@ -16,6 +16,7 @@ This release also upgrades Maven Wrapper from `3.10.0` to `3.10.2`.
 ## Features
 
 * #762: Verify and fix Java formatting with Spotless.
+* #813: Preserve comments in inserted and replacement workflow steps, including zizmor suppression comments.
 
 ## Bug Fixes
 

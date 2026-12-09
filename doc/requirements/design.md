@@ -625,12 +625,28 @@ Needs: impl, utest, itest
 
 PK uses SnakeYAML's comment-aware node model for the complete workflow customization pipeline. It preserves comments attached to surviving nodes and transfers comments attached to replaced nodes to their replacements before serializing the generated workflow.
 
-Comments from `.project-keeper.yml` are not yet preserved or transferred to generated workflows because PK reads this configuration into Java objects using SnakeYAML's object mapping.
-
 Covers:
 * [`req~preserve-workflow-comments~0`](system_requirements.md#preserve-workflow-comments)
 
 Needs: impl, utest
+
+#### Preserve Customization Comments
+`dsn~customize-build-process.customization-comments~1`
+
+PK reads validated configuration values using the existing object mapping and associates step customization nodes from a comment-aware parse with those values. When applying a customization, PK transfers comments from the corresponding step content nodes to generated workflow nodes, preserving template comments as well. Comments on other configuration fields, including workflow environments and job permissions, are not transferred.
+
+Rationale: Keeping values and comments separate preserves configuration semantics while allowing suppressions and explanations to stay with the affected workflow content.
+
+Covers:
+* [`req~preserve-customization-comments~2`](system_requirements.md#preserve-customization-comments)
+
+Needs: impl, utest
+
+##### Decision: Represent Customization Comments Separately
+
+The preferred representation is a typed comment tree containing comment text, placement, and paths within step content. The configuration reader extracts this tree from a comment-aware parse and supplies it when constructing the step; the workflow generator applies it to generated nodes. This keeps the shared model independent of SnakeYAML and avoids attaching untyped parser objects after construction. A second parse remains necessary to retain the current object mapping and its validation behavior.
+
+Using SnakeYAML nodes throughout the shared customization model would avoid a separate comment tree, but would couple the model and its callers to the YAML library. Replacing object mapping with node-based parsing could also change configuration semantics. The current implementation carries parser nodes as untyped metadata; it is an interim implementation of this decision and should be replaced by the typed comment tree.
 
 #### Customize Environment for GitHub Workflow `ci-build.yml`
 `dsn~customize-build-process.ci-build.environment~1`

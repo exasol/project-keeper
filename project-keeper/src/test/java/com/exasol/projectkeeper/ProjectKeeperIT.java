@@ -261,7 +261,7 @@ class ProjectKeeperIT extends ProjectKeeperAbstractMavenIT {
 
     private void commitAndMakeTag(final TempGitRepo git, final String releaseTag) throws GitAPIException {
         git.add("pom.xml");
-        git.commit("commit for release " + releaseTag, false);
+        git.commit("commit for release " + releaseTag);
         git.createTag(releaseTag);
     }
 

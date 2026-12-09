@@ -32,7 +32,7 @@ abstract class BaseProjectFixture implements AutoCloseable {
 
     public void gitAddCommitTag(final String tagName) {
         try {
-            this.gitRepo.add(".").commit("Prepare release " + tagName, false).createTag(tagName);
+            this.gitRepo.add(".").commit("Prepare release " + tagName).createTag(tagName);
         } catch (final GitAPIException exception) {
             throw new AssertionError("Error running git add/commit/tag: " + exception.getMessage(), exception);
         }
