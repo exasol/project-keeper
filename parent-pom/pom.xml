@@ -34,6 +34,12 @@
     <dependencyManagement>
         <dependencies>
             <dependency>
+                <!-- Update JGit's transitive dependency for CVE-2026-119078 and CVE-2026-124077. -->
+                <groupId>commons-codec</groupId>
+                <artifactId>commons-codec</artifactId>
+                <version>1.23.0</version>
+            </dependency>
+            <dependency>
                 <!-- Update transitive dependency of org.eclipse.yasson:yasson to fix CVE-2026-9563 -->
                 <groupId>org.eclipse.parsson</groupId>
                 <artifactId>parsson</artifactId>
