@@ -83,9 +83,8 @@ jobs:
               --no-transfer-progress \
               -Dossindex.skip=true \
               -DtrimStackTrace=false
-        env: {
-          GITHUB_TOKEN: '${{ github.token }}'
-        }
+        env:
+          GITHUB_TOKEN: ${{ github.token }} # Required for integration tests
       - name: Sonar analysis
         id: sonar-analysis
         if: ${{ env.SONAR_TOKEN != null }}

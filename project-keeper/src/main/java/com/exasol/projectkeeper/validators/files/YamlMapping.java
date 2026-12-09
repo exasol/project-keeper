@@ -3,9 +3,12 @@ package com.exasol.projectkeeper.validators.files;
 import java.util.*;
 
 import org.snakeyaml.engine.v2.comments.CommentLine;
+import org.snakeyaml.engine.v2.comments.CommentType;
+import org.snakeyaml.engine.v2.common.FlowStyle;
 import org.snakeyaml.engine.v2.nodes.*;
 import org.snakeyaml.engine.v2.representer.StandardRepresenter;
 
+/** Provides access to and modification of a YAML mapping while preserving comments on affected nodes. */
 final class YamlMapping {
     private final MappingNode node;
 
@@ -108,14 +111,37 @@ final class YamlMapping {
     }
 
     void replaceInSequence(final String key, final int index, final Object replacement) {
+        replaceInSequence(key, index, replacement, null);
+    }
+
+    void replaceInSequence(final String key, final int index, final Object replacement, final Object source) {
         final List<Node> values = sequence(key).getValue();
         final Node replacementNode = represent(replacement);
         final Node previous = values.set(index, replacementNode);
         copyComments(previous, replacementNode);
+        applyStepComments(source, replacementNode);
     }
 
     void insertIntoSequence(final String key, final int index, final Object value) {
-        sequence(key).getValue().add(index, represent(value));
+        insertIntoSequence(key, index, value, null);
+    }
+
+    void insertIntoSequence(final String key, final int index, final Object value, final Object source) {
+        final Node nodeToInsert = represent(value);
+        applyStepComments(source, nodeToInsert);
+        sequence(key).getValue().add(index, nodeToInsert);
+    }
+
+    private static void applyStepComments(final Object source, final Node target) {
+        if (source instanceof final NodeTuple tuple
+                && (hasComments(tuple.getKeyNode()) || hasComments(tuple.getValueNode()))) {
+            useBlockStyle(target);
+            copyComments(tuple.getValueNode(), target);
+            // Comments on the content key describe the step, not a workflow key.
+            if (target instanceof final MappingNode mapping && !mapping.getValue().isEmpty()) {
+                copyComments(tuple.getKeyNode(), mapping.getValue().get(0).getKeyNode());
+            }
+        }
     }
 
     void removeFromSequence(final String key, final String value) {
@@ -170,29 +196,89 @@ final class YamlMapping {
         return ((ScalarNode) node).getValue();
     }
 
+    /** Merges comments recursively, matching mapping entries by key and sequence items by position. */
     private static void copyComments(final Node source, final Node target) {
         copyDirectComments(source, target);
         if (source instanceof final MappingNode sourceMapping
                 && target instanceof final MappingNode targetMapping) {
             targetMapping.getValue().forEach(targetEntry -> sourceMapping.getValue().stream()
-                    .filter(sourceEntry -> scalar(sourceEntry.getKeyNode())
-                            .equals(scalar(targetEntry.getKeyNode())))
+                    .filter(sourceEntry -> scalar(sourceEntry.getKeyNode()).equals(scalar(targetEntry.getKeyNode())))
                     .findFirst()
                     .ifPresent(sourceEntry -> {
+                        moveConflictingInlineComments(sourceEntry.getValueNode(), targetEntry.getValueNode(), targetEntry.getKeyNode());
                         copyComments(sourceEntry.getKeyNode(), targetEntry.getKeyNode());
                         copyComments(sourceEntry.getValueNode(), targetEntry.getValueNode());
                     }));
+        } else if (source instanceof final SequenceNode sourceSequence
+                && target instanceof final SequenceNode targetSequence) {
+            for (int i = 0; i < Math.min(sourceSequence.getValue().size(), targetSequence.getValue().size()); i++) {
+                copyComments(sourceSequence.getValue().get(i), targetSequence.getValue().get(i));
+            }
         }
     }
 
+    private static boolean hasComments(final Node node) {
+        if ((node.getBlockComments() != null && !node.getBlockComments().isEmpty())
+                || (node.getInLineComments() != null && !node.getInLineComments().isEmpty())
+                || (node.getEndComments() != null && !node.getEndComments().isEmpty())) {
+            return true;
+        }
+        if (node instanceof final MappingNode mapping) {
+            return mapping.getValue().stream()
+                    .anyMatch(entry -> hasComments(entry.getKeyNode())
+                            || hasComments(entry.getValueNode()));
+        }
+        return node instanceof final SequenceNode sequence
+                && sequence.getValue().stream().anyMatch(YamlMapping::hasComments);
+    }
+
+    /** Uses block style recursively so nested comments can be emitted in the generated YAML. */
+    private static void useBlockStyle(final Node node) {
+        if (node instanceof final MappingNode mapping) {
+            mapping.setFlowStyle(FlowStyle.BLOCK);
+            mapping.getValue().forEach(entry -> useBlockStyle(entry.getValueNode()));
+        } else if (node instanceof final SequenceNode sequence) {
+            sequence.setFlowStyle(FlowStyle.BLOCK);
+            sequence.getValue().forEach(YamlMapping::useBlockStyle);
+        }
+    }
+
+    /** Moves an existing inline comment above the key when the incoming value also has one. */
+    private static void moveConflictingInlineComments(final Node source, final Node target, final Node key) {
+        if (source.getInLineComments() != null
+                && !source.getInLineComments().isEmpty()
+                && target.getInLineComments() != null
+                && !target.getInLineComments().isEmpty()) {
+            final List<CommentLine> blocks = copy(key.getBlockComments());
+            target.getInLineComments().forEach(comment -> blocks.add(new CommentLine(comment.getStartMark(),
+                    comment.getEndMark(), comment.getValue(), CommentType.BLOCK)));
+            key.setBlockComments(blocks);
+            target.setInLineComments(new ArrayList<>());
+        }
+    }
+
+    /** Merges comments on two nodes, moving an existing inline comment to a block if necessary. */
     private static void copyDirectComments(final Node source, final Node target) {
-        target.setBlockComments(copy(source.getBlockComments()));
-        target.setInLineComments(copy(source.getInLineComments()));
-        target.setEndComments(copy(source.getEndComments()));
+        final List<CommentLine> blocks = copy(target.getBlockComments());
+        blocks.addAll(copy(source.getBlockComments()));
+        final List<CommentLine> inline = copy(target.getInLineComments());
+        final List<CommentLine> incoming = copy(source.getInLineComments());
+        if (!inline.isEmpty() && !incoming.isEmpty()) {
+            // YAML permits one inline comment; keep the incoming one inline and move the old one above it.
+            inline.forEach(comment -> blocks.add(new CommentLine(comment.getStartMark(), comment.getEndMark(),
+                    comment.getValue(), CommentType.BLOCK)));
+            inline.clear();
+        }
+        inline.addAll(incoming);
+        final List<CommentLine> ends = copy(target.getEndComments());
+        ends.addAll(copy(source.getEndComments()));
+        target.setBlockComments(blocks);
+        target.setInLineComments(inline);
+        target.setEndComments(ends);
     }
 
     private static List<CommentLine> copy(final List<CommentLine> comments) {
-        return comments == null ? List.of() : new ArrayList<>(comments);
+        return comments == null ? new ArrayList<>() : new ArrayList<>(comments);
     }
 
     private static Object toObject(final Node node) {

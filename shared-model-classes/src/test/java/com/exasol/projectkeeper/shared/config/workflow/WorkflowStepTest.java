@@ -14,7 +14,20 @@ import nl.jqno.equalsverifier.EqualsVerifier;
 class WorkflowStepTest {
     @Test
     void testEqualsContract() {
-        EqualsVerifier.forClass(WorkflowStep.class).verify();
+        EqualsVerifier.forClass(WorkflowStep.class)
+                .withIgnoredFields("commentSource")
+                .verify();
+    }
+
+    @Test
+    void commentSourceDoesNotChangeValueEquality() {
+        final WorkflowStep step = WorkflowStep.createStep(Map.of("id", "step-id"));
+        final WorkflowStep sameValues = WorkflowStep.createStep(Map.of("id", "step-id"));
+        final int originalHash = step.hashCode();
+        step.withCommentSource(new Object());
+        assertThat(step, equalTo(sameValues));
+        assertThat(step.hashCode(), equalTo(originalHash));
+        assertThat(step.hashCode(), equalTo(sameValues.hashCode()));
     }
 
     @Test

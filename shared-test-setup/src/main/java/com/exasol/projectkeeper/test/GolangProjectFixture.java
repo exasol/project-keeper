@@ -45,12 +45,11 @@ public class GolangProjectFixture extends BaseProjectFixture {
         execute(projectDir.resolve(moduleDir), "go", "mod", "tidy");
     }
 
-    public void prepareProjectFilesWithYamlTestDependency() {
+    public void prepareProjectFilesWithTestOnlyDependency() {
         final Path moduleDir = Path.of(".");
-        writeGoModFile(moduleDir, GO_VERSION, List.of("github.com/exasol/exasol-driver-go v0.4.3",
-                "gopkg.in/yaml.v3 v3.0.1"));
+        writeGoModFile(moduleDir, GO_VERSION, List.of("github.com/exasol/exasol-driver-go v0.4.3", "github.com/google/uuid v1.6.0"));
         writeMainGoFile(moduleDir);
-        writeYamlTestGoFile(moduleDir);
+        writeTestOnlyDependencyGoFile(moduleDir);
         execute(projectDir.resolve(moduleDir), "go", "get");
         execute(projectDir.resolve(moduleDir), "go", "mod", "tidy");
     }
@@ -112,12 +111,12 @@ public class GolangProjectFixture extends BaseProjectFixture {
         writeFile(this.projectDir.resolve(moduleDir).resolve("main_test.go"), content);
     }
 
-    private void writeYamlTestGoFile(final Path moduleDir) {
+    private void writeTestOnlyDependencyGoFile(final Path moduleDir) {
         final String content = """
                 package main
-                import yaml "gopkg.in/yaml.v3"
+                import "github.com/google/uuid"
                 func myTest() {
-                    _, _ = yaml.Marshal(map[string]string{"key": "value"})
+                    _ = uuid.New()
                 }
                 """;
         writeFile(this.projectDir.resolve(moduleDir).resolve("main_test.go"), content);
