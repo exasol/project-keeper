@@ -19,6 +19,8 @@ This release also upgrades Maven Wrapper from `3.10.0` to `3.10.2`.
 
 ## Bug Fixes
 
+* #826: Fail generated OSS Index checks when credentials are missing or component reports cannot be fetched.
+
 * #818: Make the required CI build check fail if a dependency fails, is skipped, or is cancelled.
 
 ## Security

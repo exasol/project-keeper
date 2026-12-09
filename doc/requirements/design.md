@@ -207,6 +207,19 @@ Covers:
 * `req~dependency-vulnerabilities~2`
 Needs: impl, utest
 
+### Detect Incomplete OSS Index Audits
+`dsn~ossindex-audit-completeness~1`
+
+The workflow generator supplies one shared audit script with the same Maven arguments for CI and the weekly check. Each generated audit step streams the complete combined Maven output to the job log and a temporary file. After Maven finishes, the step preserves failures from Maven or output capture and fails if the file contains the OSS Index missing-credentials or component-report fetch warning. The temporary file is removed on exit; credentials remain in the existing environment variables.
+
+Rationale:
+
+OSS Index can warn about a failed request while Maven exits successfully. Checking the entire invocation catches warnings from earlier modules even if later modules succeed, while preserving Maven's own vulnerability failures.
+
+Covers:
+* `req~ossindex-audit-completeness~1`
+Needs: impl
+
 ### Dependency Changes Section in changes_x.x.x.md File Validator
 
 `dsn~dependency-section-in-changes_x.x.x.md-file-validator~1`

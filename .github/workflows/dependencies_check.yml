@@ -50,10 +50,18 @@ jobs:
         name: Generate ossindex report
         id: ossindex-report
         run: |
-          ./mvnw --batch-mode org.sonatype.ossindex.maven:ossindex-maven-plugin:audit \
-              org.sonatype.ossindex.maven:ossindex-maven-plugin:audit-aggregate \
-              -Dossindex.reportFile=$(pwd)/ossindex-report.json \
-              -Dossindex.fail=true
+          audit_log=$(mktemp)
+          trap 'rm -f "$audit_log"' EXIT
+          set +e
+          ./mvnw --batch-mode test-compile org.sonatype.ossindex.maven:ossindex-maven-plugin:audit org.sonatype.ossindex.maven:ossindex-maven-plugin:audit-aggregate --no-transfer-progress -Dossindex.fail=true -Dossindex.reportFile=$(pwd)/ossindex-report.json 2>&1 | tee "$audit_log"
+          audit_status=("${PIPESTATUS[@]}")
+          set -e
+          if (( audit_status[0] != 0 )); then exit "${audit_status[0]}"; fi
+          if (( audit_status[1] != 0 )); then exit "${audit_status[1]}"; fi
+          if grep -F -e 'Failed to fetch component-reports' -e 'missing username and/or password' "$audit_log" > /dev/null; then
+            echo 'OSS Index audit did not complete successfully.' >&2
+            exit 1
+          fi
         env:
           OSSINDEX_USERNAME: ${{ secrets.OSSINDEX_USERNAME }}
           OSSINDEX_API_TOKEN: ${{ secrets.OSSINDEX_API_TOKEN }}

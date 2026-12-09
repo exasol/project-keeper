@@ -200,10 +200,7 @@ jobs:
         id: ossindex
         # Note: test-compile required for multi-module projects to avoid dependency resolution problems
         run: |
-          ./mvnw --batch-mode test-compile \
-              org.sonatype.ossindex.maven:ossindex-maven-plugin:audit \
-              org.sonatype.ossindex.maven:ossindex-maven-plugin:audit-aggregate \
-              --no-transfer-progress
+          $ossindexAuditScript
         env:
           OSSINDEX_USERNAME: ${{ secrets.OSSINDEX_USERNAME }}
           OSSINDEX_API_TOKEN: ${{ secrets.OSSINDEX_API_TOKEN }}

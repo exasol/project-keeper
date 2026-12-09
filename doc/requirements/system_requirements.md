@@ -114,6 +114,21 @@ Covers:
 
 Needs: dsn
 
+##### Fail Incomplete OSS Index Audits
+`req~ossindex-audit-completeness~1`
+
+Generated Maven CI and weekly dependency-check workflows must fail if any module reports missing OSS Index credentials or failure to fetch component reports. They must also fail on a nonzero Maven exit and retain the audit output in the job log without exposing credentials.
+
+Rationale:
+
+An incomplete scan can otherwise appear successful, concealing vulnerabilities.
+
+Covers:
+
+* `req~verify-pom-file~1`
+
+Needs: dsn
+
 ##### Verify Maven Dependencies
 
 `req~verify-maven-dependencies~1`
