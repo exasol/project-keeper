@@ -28,6 +28,7 @@ class GolangServices {
             "{{if not .Indirect}}{{.}}{{end}}", "-m", "all");
     private static final String ALL_PACKAGES = "./...";
     private static final Duration EXECUTION_TIMEOUT = Duration.ofSeconds(30);
+    private static final Duration LICENSE_SCAN_TIMEOUT = Duration.ofMinutes(2);
 
     private final CommandExecutor executor;
     private final GitService git;
@@ -94,7 +95,7 @@ class GolangServices {
     private String retrieveLicenses(final Path absoluteSourcePath, final List<String> arguments) {
         final GoBinary goLicenses = GoBinary.GO_LICENSES.install();
         final ShellCommand shellCommand = ShellCommand.builder() //
-                .timeout(EXECUTION_TIMEOUT) //
+                .timeout(LICENSE_SCAN_TIMEOUT) //
                 .command(goLicenses.command()) //
                 .args(arguments) //
                 .workingDir(absoluteSourcePath).build();
@@ -103,7 +104,7 @@ class GolangServices {
         } catch (final RuntimeException exception) {
             throw new IllegalStateException(
                     ExaError.messageBuilder("E-PK-CORE-142")
-                            .message("Error starting the 'go-licenses' binary in working dir {{working dir}}.")
+                            .message("Error running the 'go-licenses' binary in working dir {{working dir}}.")
                             .parameter("working dir", absoluteSourcePath,
                                     "working directory where go-licenses was executed")
                             .mitigation("Verify that 'go-licenses' is installed.")
