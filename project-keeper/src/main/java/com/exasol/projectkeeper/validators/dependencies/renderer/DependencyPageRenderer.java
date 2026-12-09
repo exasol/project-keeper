@@ -8,6 +8,7 @@ import java.util.Locale;
 import java.util.stream.Collectors;
 
 import com.exasol.projectkeeper.shared.dependencies.*;
+import com.exasol.projectkeeper.validators.GeneratedFileNotice;
 import com.exasol.projectkeeper.validators.dependencies.ProjectWithDependencies;
 
 import net.steppschuh.markdowngenerator.table.Table;
@@ -32,6 +33,7 @@ public class DependencyPageRenderer {
     public String render(final List<ProjectWithDependencies> projectWithDependencies) {
         final var markdownReferenceBuilder = new MarkdownReferenceBuilder();
         final var reportBuilder = new StringBuilder();
+        reportBuilder.append(GeneratedFileNotice.HTML + NEWLINE);
         reportBuilder.append("<!-- @formatter:off -->" + NEWLINE);
         reportBuilder.append("# Dependencies" + NEWLINE);
         for (final ProjectWithDependencies project : projectWithDependencies) {

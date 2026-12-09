@@ -52,6 +52,7 @@ public class SecurityMdFileValidator extends AbstractFileContentValidator {
     @Override
     public String getTemplate() {
         return """
+                %s
                 # Security
 
                 If you believe you have found a new security vulnerability in this repository, please report it to us as follows.
@@ -78,6 +79,6 @@ public class SecurityMdFileValidator extends AbstractFileContentValidator {
 
                 * We do not offer financial rewards. We are happy to acknowledge your research publicly when possible.
                 """
-                .formatted(repoName);
+                .formatted(GeneratedFileNotice.HTML, repoName);
     }
 }

@@ -47,7 +47,7 @@ class SecurityMdFileValidatorTest {
 
     private void assertSecurityMdFile(final Path projectDir) throws IOException {
         assertThat(Files.readString(projectDir.resolve("SECURITY.md")), allOf(
-                startsWith("# Security\n"),
+                startsWith("<!-- Generated and maintained by https://github.com/exasol/project-keeper -->\n# Security\n"),
                 containsString("https://github.com/exasol/repo-name/security/advisories/new"),
                 endsWith("We are happy to acknowledge your research publicly when possible.\n")));
     }
