@@ -23,4 +23,11 @@ class ProjectKeeperModuleTest {
         assertThat(exception.getMessage(), startsWith(
                 "E-PK-SMC-81: Unknown module: 'unknown'. Please update your modules configuration in the .project-keeper.yml to use one of the supported modules: 'default, maven_central"));
     }
+
+    @Test
+    void removedLombokModuleIsRejected() {
+        final IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
+                () -> ProjectKeeperModule.getModuleByName("lombok"));
+        assertThat(exception.getMessage(), startsWith("E-PK-SMC-81: Unknown module: 'lombok'."));
+    }
 }

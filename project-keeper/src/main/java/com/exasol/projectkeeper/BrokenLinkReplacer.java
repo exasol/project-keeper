@@ -35,11 +35,8 @@ public class BrokenLinkReplacer {
 
     private static final Map<String, String> BUILTIN_REPLACEMENTS_2 = Map.of(
             "https://www.mojohaus.org/flatten-maven-plugin/flatten-maven-plugin",
-            "https://www.mojohaus.org/flatten-maven-plugin/", //
-            "https://awhitford.github.com/lombok.maven/lombok-maven-plugin/",
-            "https://anthonywhitford.com/lombok.maven/lombok-maven-plugin/", //
-            "LICENSE-exasol-jdbc.txt", "https://docs.exasol.com/connect_exasol/drivers/jdbc.htm" //
-    );
+            "https://www.mojohaus.org/flatten-maven-plugin/",
+            "LICENSE-exasol-jdbc.txt", "https://docs.exasol.com/connect_exasol/drivers/jdbc.htm");
     private final Map<String, String> replacements = new HashMap<>(getBuiltinReplacements());
 
     private static Map<String, String> getBuiltinReplacements() {
@@ -57,7 +54,7 @@ public class BrokenLinkReplacer {
 
     /**
      * Create a new instance of {@link BrokenLinkReplacer}.
-     * 
+     *
      * @param replacementParameters list of replacement parameters in the format {@code original|replacement}
      */
     public BrokenLinkReplacer(final List<String> replacementParameters) {
@@ -84,7 +81,7 @@ public class BrokenLinkReplacer {
 
     /**
      * Get an replacement for a link in cast it's known as broken. Otherwise get the original link.
-     * 
+     *
      * @param originalLink link to check
      * @return original link or replacement
      */

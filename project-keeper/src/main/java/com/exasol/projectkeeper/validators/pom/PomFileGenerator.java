@@ -55,7 +55,6 @@ public class PomFileGenerator {
             new SimplePluginTemplateGenerator("maven_templates/central-publishing-maven-plugin.xml", MAVEN_CENTRAL),
             new DependencyPluginTemplateGenerator(),
             new SimplePluginTemplateGenerator("maven_templates/native-image-maven-plugin.xml", NATIVE_IMAGE),
-            new SimplePluginTemplateGenerator("maven_templates/lombok-maven-plugin.xml", LOMBOK),
             new FailsafePluginTemplateGenerator(),
             new JacocoPluginTemplateGenerator(),
             new ErrorCodeCrawlerPluginTemplateGenerator(),
@@ -186,11 +185,8 @@ public class PomFileGenerator {
     }
 
     private ElementBuilder dependencies(final Collection<ProjectKeeperModule> enabledModules) {
-        return element("dependencies") //
-                .nullableChild(enabledModules.contains(LOMBOK) //
-                        ? dependency("org.projectlombok", "lombok", "1.18.46", "provided", null)
-                        : null) //
-                .nullableChild(enabledModules.contains(UDF_COVERAGE) //
+        return element("dependencies")
+                .nullableChild(enabledModules.contains(UDF_COVERAGE)
                         ? dependency("org.jacoco", "org.jacoco.agent", "0.8.16", "test", "runtime")
                         : null);
     }

@@ -29,10 +29,6 @@ public enum ProjectKeeperModule {
      * Module for projects where code coverage should be extracted from external JVMs.
      */
     UDF_COVERAGE,
-    /**
-     * Module for projects that use Project Lombok.
-     */
-    LOMBOK,
 
     /** Module for java projects that build a native-image (executable). */
     NATIVE_IMAGE,
