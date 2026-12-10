@@ -121,9 +121,6 @@ class FileTemplatesFactory {
             // [impl->dsn~mvn-jpms-safe-fat-jars~1]
             templates.add(new FileTemplateFromResource("src/assembly/all-dependencies.xml", REQUIRE_EXACT));
         }
-        if (enabledModules.contains(LOMBOK)) {
-            templates.add(new FileTemplateFromResource("lombok.config", REQUIRE_EXACT));
-        }
         if (enabledModules.contains(NATIVE_IMAGE)) {
             templates.add(new FileTemplateFromResource("src/main/reflect-config.json", REQUIRE_EXIST));
         }

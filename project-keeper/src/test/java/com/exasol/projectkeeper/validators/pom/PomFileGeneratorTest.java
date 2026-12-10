@@ -107,9 +107,7 @@ class PomFileGeneratorTest {
                                 "build-helper-maven-plugin")),
                 Arguments.of("UDF_COVERAGE", List.of("maven-dependency-plugin")),
                 Arguments.of("INTEGRATION_TESTS", List.of("maven-failsafe-plugin")),
-                Arguments.of("NATIVE_IMAGE", List.of("native-image-maven-plugin")),
-                Arguments.of("LOMBOK", List.of("lombok-maven-plugin"))//
-        );
+                Arguments.of("NATIVE_IMAGE", List.of("native-image-maven-plugin")));
     }
 
     @Test
@@ -171,10 +169,8 @@ class PomFileGeneratorTest {
     }
 
     static Stream<Arguments> testDependenciesAddedByModuleCases() {
-        return Stream.of(//
-                Arguments.of("UDF_COVERAGE", List.of("org.jacoco.agent")), //
-                Arguments.of("LOMBOK", List.of("lombok"))//
-        );
+        return Stream.of(
+                Arguments.of("UDF_COVERAGE", List.of("org.jacoco.agent")));
     }
 
     @ParameterizedTest

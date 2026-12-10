@@ -12,6 +12,7 @@ This release also upgrades Maven Wrapper from `3.10.0` to `3.10.2`.
 
 ## Breaking Changes
 
+* Removed the deprecated `lombok` module. Remove it from `.project-keeper.yml` before upgrading. Existing Lombok projects must manage their dependency, plugin, configuration file, and any delomboked source paths themselves.
 * Maven builds now fail when Java code is not formatted according to the managed Eclipse settings (`.settings/org.eclipse.jdt.core.prefs`). Run `./mvnw spotless:apply` once after upgrading to reformat existing code.
 * The upgraded `flatten-maven-plugin` now writes the flattened POM to `<module>/target/.flattened-pom.xml` instead of `<module>/.flattened-pom.xml`. Update any custom scripts, workflows, or tests that refer to the old location.
 
@@ -20,6 +21,7 @@ This release also upgrades Maven Wrapper from `3.10.0` to `3.10.2`.
 * #762: Verify and fix Java formatting with Spotless.
 * #813: Preserve comments in inserted and replacement workflow steps, including zizmor suppression comments.
 * #824: Generated files now use a consistent Project Keeper notice.
+* #829: Removed lombok module.
 
 ## Bug Fixes
 
