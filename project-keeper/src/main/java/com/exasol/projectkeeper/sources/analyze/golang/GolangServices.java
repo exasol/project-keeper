@@ -94,10 +94,10 @@ class GolangServices {
 
     private String retrieveLicenses(final Path absoluteSourcePath, final List<String> arguments) {
         final GoBinary goLicenses = GoBinary.GO_LICENSES.install();
-        final ShellCommand shellCommand = ShellCommand.builder() //
-                .timeout(LICENSE_SCAN_TIMEOUT) //
-                .command(goLicenses.command()) //
-                .args(arguments) //
+        final ShellCommand shellCommand = ShellCommand.builder()
+                .timeout(LICENSE_SCAN_TIMEOUT)
+                .command(goLicenses.command())
+                .args(arguments)
                 .workingDir(absoluteSourcePath).build();
         try {
             return this.executor.execute(shellCommand).getOutputStreamContent();
