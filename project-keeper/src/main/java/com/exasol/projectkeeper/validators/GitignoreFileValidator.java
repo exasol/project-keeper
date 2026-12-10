@@ -25,7 +25,7 @@ public class GitignoreFileValidator extends AbstractFileContentValidator {
 
     /**
      * Create a new instance of {@link GitignoreFileValidator}.
-     * 
+     *
      * @param projectDirectory project's root directory
      */
     public GitignoreFileValidator(final Path projectDirectory) {

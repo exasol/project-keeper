@@ -26,6 +26,7 @@ class DependencyPageRendererTest {
                 buildDependency("org.eclipse.yasson", List.of(buildLicense("Lx"))));
         assertPageRendered(projects,
                 """
+                        <!-- Generated and maintained by https://github.com/exasol/project-keeper -->
                         <!-- @formatter:off -->
                         # Dependencies
 
@@ -54,6 +55,7 @@ class DependencyPageRendererTest {
         final ProjectDependency dependency = buildDependency(ProjectDependency.Type.COMPILE);
         assertPageRendered(singleProjectWith(dependency),
                 """
+                        <!-- Generated and maintained by https://github.com/exasol/project-keeper -->
                         <!-- @formatter:off -->
                         # Dependencies
 
@@ -78,6 +80,7 @@ class DependencyPageRendererTest {
                 .build();
         assertPageRendered(singleProjectWith(dependency),
                 """
+                        <!-- Generated and maintained by https://github.com/exasol/project-keeper -->
                         <!-- @formatter:off -->
                         # Dependencies
 
@@ -125,6 +128,7 @@ class DependencyPageRendererTest {
                 new ProjectWithDependencies("project b", List.of(dependency)));
         assertPageRendered(projects,
                 """
+                        <!-- Generated and maintained by https://github.com/exasol/project-keeper -->
                         <!-- @formatter:off -->
                         # Dependencies
 
@@ -179,9 +183,9 @@ class DependencyPageRendererTest {
         assertThat(render(projects), equalTo(replaceNewline(expectedContent)));
     }
 
-    private static final String NEWLINE = System.lineSeparator();
+    private static final String NL = System.lineSeparator();
 
     private String replaceNewline(final String text) {
-        return text.replace("\n", NEWLINE);
+        return text.replace("\n", NL);
     }
 }
