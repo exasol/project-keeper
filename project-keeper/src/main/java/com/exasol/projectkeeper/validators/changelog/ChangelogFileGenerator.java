@@ -20,7 +20,7 @@ class ChangelogFileGenerator {
     final StringBuilder templateBuilder = new StringBuilder();
 
     String generate(final List<ChangesFileName> filenames) {
-        this.templateBuilder.append(GeneratedFileNotice.HTML_COMMENT + NL);
+        this.templateBuilder.append(GeneratedFileNotice.MARKDOWN_COMMENT + NL);
         this.templateBuilder.append("# Changes" + NL + NL);
         for (final ChangesFileName file : filenames) {
             this.templateBuilder.append("* [" + file.version() + "](" + file.filename() + ")" + NL);

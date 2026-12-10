@@ -79,6 +79,6 @@ public class SecurityMdFileValidator extends AbstractFileContentValidator {
 
                 * We do not offer financial rewards. We are happy to acknowledge your research publicly when possible.
                 """
-                .formatted(GeneratedFileNotice.HTML_COMMENT, repoName);
+                .formatted(GeneratedFileNotice.MARKDOWN_COMMENT, repoName);
     }
 }
