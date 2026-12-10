@@ -183,9 +183,9 @@ class DependencyPageRendererTest {
         assertThat(render(projects), equalTo(replaceNewline(expectedContent)));
     }
 
-    private static final String NEWLINE = System.lineSeparator();
+    private static final String NL = System.lineSeparator();
 
     private String replaceNewline(final String text) {
-        return text.replace("\n", NEWLINE);
+        return text.replace("\n", NL);
     }
 }

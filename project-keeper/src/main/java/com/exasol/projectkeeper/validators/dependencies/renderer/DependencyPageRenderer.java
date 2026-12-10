@@ -17,7 +17,7 @@ import net.steppschuh.markdowngenerator.table.Table;
  * String renderer for a dependencies report.
  */
 public class DependencyPageRenderer {
-    private static final String NEWLINE = System.lineSeparator();
+    private static final String NL = System.lineSeparator();
 
     /** Create a new instance */
     public DependencyPageRenderer() {
@@ -33,15 +33,15 @@ public class DependencyPageRenderer {
     public String render(final List<ProjectWithDependencies> projectWithDependencies) {
         final var markdownReferenceBuilder = new MarkdownReferenceBuilder();
         final var reportBuilder = new StringBuilder();
-        reportBuilder.append(GeneratedFileNotice.HTML + NEWLINE);
-        reportBuilder.append("<!-- @formatter:off -->" + NEWLINE);
-        reportBuilder.append("# Dependencies" + NEWLINE);
+        reportBuilder.append(GeneratedFileNotice.MARKDOWN_COMMENT + NL);
+        reportBuilder.append("<!-- @formatter:off -->" + NL);
+        reportBuilder.append("# Dependencies" + NL);
         for (final ProjectWithDependencies project : projectWithDependencies) {
             final boolean isMultiSourceProject = projectWithDependencies.size() > 1;
             reportBuilder
                     .append(buildDependencySectionForProject(project, markdownReferenceBuilder, isMultiSourceProject));
         }
-        reportBuilder.append(NEWLINE);
+        reportBuilder.append(NL);
         reportBuilder.append(markdownReferenceBuilder.getReferences());
         return reportBuilder.toString();
     }
@@ -50,7 +50,7 @@ public class DependencyPageRenderer {
             final MarkdownReferenceBuilder markdownRefBuilder, final boolean isMultiProject) {
         final var reportBuilder = new StringBuilder();
         if (isMultiProject) {
-            reportBuilder.append(NEWLINE + makeHeadline(project.getProjectName(), 2) + NEWLINE);
+            reportBuilder.append(NL + makeHeadline(project.getProjectName(), 2) + NL);
         }
         final List<ProjectDependency> dependencies = project.getDependencies();
         final int headlineLevel = isMultiProject ? 3 : 2;
@@ -70,8 +70,8 @@ public class DependencyPageRenderer {
             return "";
         } else {
             final String heading = makeHeadline(type.name() + " Dependencies", headlineLevel);
-            return NEWLINE + heading + NEWLINE + NEWLINE + buildTable(dependenciesOfThisScope, markdownReferenceBuilder)
-                    + NEWLINE;
+            return NL + heading + NL + NL + buildTable(dependenciesOfThisScope, markdownReferenceBuilder)
+                    + NL;
         }
     }
 

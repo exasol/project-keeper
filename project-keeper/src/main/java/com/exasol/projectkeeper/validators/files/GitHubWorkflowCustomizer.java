@@ -10,7 +10,7 @@ import com.exasol.projectkeeper.validators.GeneratedFileNotice;
  * This class customizes a GitHub workflow by delegating to a list of {@link WorkflowCustomizer}s.
  */
 class GitHubWorkflowCustomizer implements ContentCustomizingTemplate.ContentCustomizer {
-    private static final String GENERATED_COMMENT = GeneratedFileNotice.HASH + "\n";
+    private static final String GENERATED_COMMENT = GeneratedFileNotice.YAML_COMMENT + "\n";
     private final GitHubWorkflowIO yaml;
     private final List<WorkflowCustomizer> customizer;
 

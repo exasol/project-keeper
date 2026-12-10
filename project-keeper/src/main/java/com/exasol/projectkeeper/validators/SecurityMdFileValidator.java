@@ -20,7 +20,7 @@ public class SecurityMdFileValidator extends AbstractFileContentValidator {
 
     /**
      * Create a new instance.
-     * 
+     *
      * @param projectDirectory absolute path to the project directory
      * @param repoName         GitHub repository name used for generating the reporting URL
      */
@@ -79,6 +79,6 @@ public class SecurityMdFileValidator extends AbstractFileContentValidator {
 
                 * We do not offer financial rewards. We are happy to acknowledge your research publicly when possible.
                 """
-                .formatted(GeneratedFileNotice.HTML, repoName);
+                .formatted(GeneratedFileNotice.HTML_COMMENT, repoName);
     }
 }
