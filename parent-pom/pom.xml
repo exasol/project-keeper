@@ -275,6 +275,15 @@
     <build>
         <pluginManagement>
             <plugins>
+                <!-- Configure CLI audits for modules that do not use a generated parent POM. -->
+                <plugin>
+                    <groupId>org.sonatype.ossindex.maven</groupId>
+                    <artifactId>ossindex-maven-plugin</artifactId>
+                    <version>3.2.0</version>
+                    <configuration>
+                        <authId>ossindex</authId>
+                    </configuration>
+                </plugin>
                 <!-- Allow spotless goals to run from the reactor root for this POM and the coverage aggregator. -->
                 <plugin>
                     <groupId>com.diffplug.spotless</groupId>
