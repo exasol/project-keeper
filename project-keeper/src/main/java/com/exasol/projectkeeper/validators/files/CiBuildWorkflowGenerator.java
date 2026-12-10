@@ -15,6 +15,7 @@ import com.exasol.projectkeeper.shared.config.workflow.*;
 import com.exasol.projectkeeper.sources.AnalyzedSource;
 
 class CiBuildWorkflowGenerator {
+    private static final String OSSINDEX_AUTH_ID = "ossindex";
     private static final String WORKFLOW_PATH = ".github/workflows/";
     private static final String CI_BUILD_WORKFLOW_NAME = "ci-build.yml";
     private static final String CI_BUILD_PATH_IN_PROJECT = WORKFLOW_PATH + CI_BUILD_WORKFLOW_NAME;
@@ -142,7 +143,13 @@ class CiBuildWorkflowGenerator {
                 audit_log=$(mktemp)
                 trap 'rm -f "$audit_log"' EXIT
                 set +e
-                ./mvnw --batch-mode test-compile org.sonatype.ossindex.maven:ossindex-maven-plugin:audit org.sonatype.ossindex.maven:ossindex-maven-plugin:audit-aggregate --no-transfer-progress -Dossindex.fail=true -Dossindex.reportFile=$(pwd)/ossindex-report.json 2>&1 | tee "$audit_log"
+                ./mvnw --batch-mode test-compile \\
+                    org.sonatype.ossindex.maven:ossindex-maven-plugin:audit \\
+                    org.sonatype.ossindex.maven:ossindex-maven-plugin:audit-aggregate \\
+                    --no-transfer-progress \\
+                    -Dossindex.authId=%s \\
+                    -Dossindex.fail=true \\
+                    -Dossindex.reportFile=$(pwd)/ossindex-report.json 2>&1 | tee "$audit_log"
                 audit_status=("${PIPESTATUS[@]}")
                 set -e
                 if (( audit_status[0] != 0 )); then exit "${audit_status[0]}"; fi
@@ -152,7 +159,9 @@ class CiBuildWorkflowGenerator {
                   exit 1
                 fi
                 """
-                .stripTrailing().replace("\n", "\n          ");
+                .formatted(OSSINDEX_AUTH_ID)
+                .stripTrailing()
+                .replace("\n", "\n          ");
     }
 
     private FileTemplate createCustomizedWorkflow(final String workflowName) {
