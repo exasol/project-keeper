@@ -25,9 +25,14 @@ This release also upgrades Maven Wrapper from `3.10.0` to `3.10.2`.
 
 ## Bug Fixes
 
+* #826: Fail generated OSS Index checks when credentials are missing or component reports cannot be fetched.
+
 * #818: Make the required CI build check fail if a dependency fails, is skipped, or is cancelled.
 
 ## Security
+
+* Updated `commons-codec:commons-codec` from 1.22.1 to 1.23.0 to address CVE-2026-119078 (misleading BLAKE3 key derivation documentation).
+* Fixed CVE-2026-124077 (Git tree identifier collisions from NUL bytes) by updating `commons-codec:commons-codec` from 1.22.1 to 1.23.0.
 
 * #819: Replace unsupported GitHub action for sending Slack messages with the official one.
 

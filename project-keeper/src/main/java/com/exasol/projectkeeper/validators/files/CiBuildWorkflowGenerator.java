@@ -15,6 +15,7 @@ import com.exasol.projectkeeper.shared.config.workflow.*;
 import com.exasol.projectkeeper.sources.AnalyzedSource;
 
 class CiBuildWorkflowGenerator {
+    private static final String OSSINDEX_AUTH_ID = "ossindex";
     private static final String WORKFLOW_PATH = ".github/workflows/";
     private static final String CI_BUILD_WORKFLOW_NAME = "ci-build.yml";
     private static final String CI_BUILD_PATH_IN_PROJECT = WORKFLOW_PATH + CI_BUILD_WORKFLOW_NAME;
@@ -38,6 +39,7 @@ class CiBuildWorkflowGenerator {
         template.replacing("ciBuildRunnerOS", buildOptions.getRunnerOs());
         template.replacing("freeDiskSpace", String.valueOf(buildOptions.shouldFreeDiskSpace()));
         template.replacing("nextJavaVersion", nextJavaVersion.get());
+        template.replacing("ossindexAuditScript", ossindexAuditScript());
 
         if (buildType == CiTemplateType.EXASOL_VERSION_MATRIX) {
             template.replacing("matrixExasolDbVersions",
@@ -131,7 +133,35 @@ class CiBuildWorkflowGenerator {
 
     // [impl->dsn~customize-build-process.dependency-check~0]
     FileTemplate createDependenciesCheckWorkflow() {
-        return createCustomizedWorkflow("dependencies_check.yml");
+        return createCustomizedWorkflow("dependencies_check.yml",
+                template -> template.replacing("ossindexAuditScript", ossindexAuditScript()));
+    }
+
+    // [impl->dsn~ossindex-audit-success~1,dsn~ossindex-audit-failure~1]
+    private String ossindexAuditScript() {
+        return """
+                audit_log=$(mktemp)
+                trap 'rm -f "$audit_log"' EXIT
+                set +e
+                ./mvnw --batch-mode test-compile \\
+                    org.sonatype.ossindex.maven:ossindex-maven-plugin:audit \\
+                    org.sonatype.ossindex.maven:ossindex-maven-plugin:audit-aggregate \\
+                    --no-transfer-progress \\
+                    -Dossindex.authId=%s \\
+                    -Dossindex.fail=true \\
+                    -Dossindex.reportFile=$(pwd)/ossindex-report.json 2>&1 | tee "$audit_log"
+                audit_status=("${PIPESTATUS[@]}")
+                set -e
+                if (( audit_status[0] != 0 )); then exit "${audit_status[0]}"; fi
+                if (( audit_status[1] != 0 )); then exit "${audit_status[1]}"; fi
+                if grep -F -e 'Failed to fetch component-reports' -e 'missing username and/or password' "$audit_log" > /dev/null; then
+                  echo 'OSS Index audit did not complete successfully.' >&2
+                  exit 1
+                fi
+                """
+                .formatted(OSSINDEX_AUTH_ID)
+                .stripTrailing()
+                .replace("\n", "\n          ");
     }
 
     private FileTemplate createCustomizedWorkflow(final String workflowName) {

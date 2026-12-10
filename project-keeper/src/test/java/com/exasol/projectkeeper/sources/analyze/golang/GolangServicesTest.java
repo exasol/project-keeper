@@ -108,7 +108,7 @@ class GolangServicesTest {
                 () -> service.getLicenses(path));
         assertThat(exception.getMessage(),
                 allOf(startsWith(
-                        "E-PK-CORE-142: Error starting the 'go-licenses' binary in working dir '" + path + "'."),
+                        "E-PK-CORE-142: Error running the 'go-licenses' binary in working dir '" + path + "'."),
                         containsString("* Install it by running 'go install github.com/google/go-licenses/v2@latest'."),
                         containsString("* If it is already installed, re-install it by running the same command.")));
     }
