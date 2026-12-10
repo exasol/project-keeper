@@ -17,7 +17,8 @@ class ChangelogFileGeneratorTest {
     @Test
     void generate() {
         assertThat(new ChangelogFileGenerator().generate(files("1.0.1")),
-                equalTo("# Changes\n\n* [1.0.1](changes_1.0.1.md)\n".replace("\n", System.lineSeparator())));
+                equalTo("<!-- Generated and maintained by https://github.com/exasol/project-keeper -->\n# Changes\n\n* [1.0.1](changes_1.0.1.md)\n"
+                        .replace("\n", System.lineSeparator())));
     }
 
     @ParameterizedTest

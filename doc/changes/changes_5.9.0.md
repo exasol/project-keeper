@@ -4,6 +4,8 @@ Code name: Verify Java Source Code Formatting
 
 ## Summary
 
+Generated files now use a consistent Project Keeper notice ([#824](https://github.com/exasol/project-keeper/issues/824)).
+
 Release notifications now use the official Slack GitHub Action and Slack message blocks. The notification text and run link remain, but the colored attachment border is no longer displayed. Slack delivery errors now fail the notification step.
 
 This release also upgrades Maven Wrapper from `3.10.0` to `3.10.2`.
@@ -17,6 +19,7 @@ This release also upgrades Maven Wrapper from `3.10.0` to `3.10.2`.
 
 * #762: Verify and fix Java formatting with Spotless.
 * #813: Preserve comments in inserted and replacement workflow steps, including zizmor suppression comments.
+* #824: Generated files now use a consistent Project Keeper notice.
 
 ## Bug Fixes
 

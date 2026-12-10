@@ -132,7 +132,7 @@ class ProjectKeeperIT extends ProjectKeeperAbstractMavenIT {
                 () -> assertThat(success, equalTo(true)),
                 () -> assertThat(this.projectDir.resolve("LICENSE").toFile(), anExistingFile()),
                 () -> assertThat(securityMdContent, allOf(
-                        startsWith("# Security\n"),
+                        startsWith("<!-- Generated and maintained by https://github.com/exasol/project-keeper -->\n# Security\n"),
                         containsString("https://github.com/exasol/%s/security/advisories/new"
                                 .formatted(projectDir.getFileName().toString())),
                         endsWith("We are happy to acknowledge your research publicly when possible.\n"))),
@@ -181,7 +181,7 @@ class ProjectKeeperIT extends ProjectKeeperAbstractMavenIT {
         final Path securityMdPath = projectDir.resolve("SECURITY.md");
         Files.writeString(securityMdPath, "invalid content");
         runFix();
-        assertThat(Files.readString(securityMdPath), startsWith("# Security"));
+        assertThat(Files.readString(securityMdPath), startsWith("<!-- Generated and maintained by https://github.com/exasol/project-keeper -->\n# Security"));
     }
 
     @Test
