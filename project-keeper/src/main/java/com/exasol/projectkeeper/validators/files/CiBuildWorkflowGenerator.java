@@ -133,8 +133,8 @@ class CiBuildWorkflowGenerator {
 
     // [impl->dsn~customize-build-process.dependency-check~0]
     FileTemplate createDependenciesCheckWorkflow() {
-        return createCustomizedWorkflow("dependencies_check.yml", template -> template.replacing("ossindexAuditScript",
-                ossindexAuditScript()));
+        return createCustomizedWorkflow("dependencies_check.yml",
+                template -> template.replacing("ossindexAuditScript", ossindexAuditScript()));
     }
 
     // [impl->dsn~ossindex-audit-success~1,dsn~ossindex-audit-failure~1]
