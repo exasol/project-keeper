@@ -106,6 +106,7 @@
                 <artifactId>ossindex-maven-plugin</artifactId>
                 <version>3.2.0</version>
                 <configuration>
+                    <authId>ossindex</authId>
                     <skip>${ossindex.skip}</skip>
                 </configuration>
             </plugin>
