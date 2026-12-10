@@ -1,4 +1,4 @@
-# Project Keeper 5.9.0, released 2026-??-??
+# Project Keeper 5.9.0, released 2026-12-10
 
 Code name: Verify Java Source Code Formatting
 
